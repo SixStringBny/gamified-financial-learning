@@ -24,6 +24,8 @@ export function ProfileMenu({ open, onClose }: ProfileMenuProps) {
   useEffect(() => {
     if (!open) return
     function onPointerDown(event: PointerEvent) {
+      const target = event.target as Element | null
+      if (target?.closest('[data-profile-trigger]')) return
       if (ref.current && !ref.current.contains(event.target as Node)) onClose()
     }
     function onKeyDown(event: KeyboardEvent) {

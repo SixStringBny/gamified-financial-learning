@@ -444,7 +444,7 @@ ul {
 /* Mini games */
 .game-orbs {
   position: relative;
-  height: 384px;
+  height: auto;
   max-width: 352px;
   margin: 8px auto 0;
 }
@@ -466,8 +466,9 @@ ul {
 }
 
 .game-orb {
-  width: 172px;
-  height: 172px;
+  width: clamp(132px, 42vw, 172px);
+  height: auto;
+  aspect-ratio: 1;
   padding: 0;
   border: 0;
   background: transparent;
@@ -2224,15 +2225,6 @@ ul {
 }
 
 @media (max-width: 360px) {
-  .game-orb {
-    width: 154px;
-    height: 154px;
-  }
-
-  .game-orbs {
-    height: 348px;
-  }
-
   .game-orbs__bottom {
     margin-top: -18px;
   }

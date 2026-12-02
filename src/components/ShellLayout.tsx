@@ -45,6 +45,7 @@ export function ShellLayout() {
           <button
             type="button"
             className="app-header__profile"
+            data-profile-trigger
             onClick={() => setProfileOpen((value) => !value)}
             aria-label={`Profile menu, level ${level.level}`}
             aria-expanded={profileOpen}

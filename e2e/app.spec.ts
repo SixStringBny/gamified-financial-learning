@@ -19,7 +19,12 @@ test('demo login, home state and session persistence', async ({ page }) => {
   await expect(page.getByText('Lv 3')).toBeVisible()
   await expect(page.getByRole('button', { name: /Getting Started!, earned/ })).toBeVisible()
 
-  await page.getByRole('button', { name: /Profile menu, level 3/ }).click()
+  const profileTrigger = page.getByRole('button', { name: /Profile menu, level 3/ })
+  await profileTrigger.click()
+  await expect(page.getByRole('menu')).toBeVisible()
+  await profileTrigger.click()
+  await expect(page.getByRole('menu')).toBeHidden()
+  await profileTrigger.click()
   await expect(page.getByText('demo', { exact: true })).toBeVisible()
   await expect(page.getByRole('menuitemcheckbox', { name: 'Available' })).toBeChecked()
 

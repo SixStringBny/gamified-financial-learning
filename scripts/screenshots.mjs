@@ -114,6 +114,19 @@ async function main() {
   console.log('captured 16-home-empty')
   await emptyContext.close()
 
+  const smallContext = await browser.newContext({
+    viewport: { width: 320, height: 720 },
+    deviceScaleFactor: 2,
+    serviceWorkers: 'block'
+  })
+  const smallPage = await smallContext.newPage()
+  await smallPage.goto(BASE)
+  await smallPage.getByRole('button', { name: 'Try the demo' }).click()
+  await smallPage.getByRole('heading', { name: 'Badges' }).waitFor({ timeout: 10_000 })
+  await smallPage.screenshot({ path: `${OUT}/17-home-320.png`, fullPage: true })
+  console.log('captured 17-home-320')
+  await smallContext.close()
+
   await browser.close()
 }
 
