@@ -77,7 +77,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (initialised.current) return
     initialised.current = true
 
-    let cancelled = false
     async function init() {
       const stored = loadData()
       if (stored.accounts.length === 0) {
@@ -85,7 +84,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
         stored.accounts = [demo]
         saveData(stored)
       }
-      if (cancelled) return
       const session = loadSession()
       const sessionAccount = stored.accounts.find((account) => account.id === session)
       setData(stored)
@@ -94,9 +92,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
 
     init().catch(() => setReady(true))
-    return () => {
-      cancelled = true
-    }
   }, [])
 
   useEffect(() => {

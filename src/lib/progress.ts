@@ -5,7 +5,6 @@ import type {
   BadgeId,
   BudgetLevel,
   BudgetResultSummary,
-  GameId,
   GameResultSummary
 } from '../types'
 
@@ -310,8 +309,4 @@ export function emptyProgress(): Account['progress'] {
     seenIntros: {},
     firstGameBonus: false
   }
-}
-
-export function gameIntroductionKey(game: GameId): GameId {
-  return game
 }
