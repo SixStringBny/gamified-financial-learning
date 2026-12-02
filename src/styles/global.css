@@ -660,7 +660,10 @@ ul {
 }
 
 .auth__demo {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   margin: 16px auto 0;
   padding: 10px 14px;
   border: 0;
@@ -865,7 +868,7 @@ ul {
 }
 
 .btn--small {
-  min-height: 38px;
+  min-height: 44px;
   padding: 6px 12px;
   border-radius: 12px;
   font-size: 15px;
@@ -1842,6 +1845,9 @@ ul {
 }
 
 .text-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 8px 2px;
   border: 0;
   background: transparent;
@@ -2005,8 +2011,8 @@ ul {
 .stepper {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border: 1.5px solid #b9c0cc;
   border-radius: 12px;
   background: var(--paper);
@@ -2035,7 +2041,7 @@ ul {
 }
 
 .budget-row__fill {
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 10px;
   border: 0;
   border-radius: 11px;
@@ -2147,7 +2153,9 @@ ul {
 }
 
 .settings__about a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: 4px 0;
   font-family: var(--font-display);
   font-size: 14px;
@@ -2193,7 +2201,7 @@ ul {
 }
 
 .chip {
-  min-height: 40px;
+  min-height: 44px;
   padding: 7px 13px;
   border: 1.5px solid #b9c0cc;
   border-radius: 999px;
