@@ -58,7 +58,7 @@ The full rules and award table are in the [user guide](docs/user-guide.md#badges
 | Build | Vite | 8.4.1 |
 | Routing | React Router (`HashRouter`) | 7.18.7 |
 | PWA | `vite-plugin-pwa` + Workbox | 2.0.0 |
-| Fonts | `@fontsource` Baloo 2 and Caveat | 5.3.0 |
+| Fonts | `@fontsource-variable` Inter and Bricolage Grotesque (self-hosted) | 5.3.0 |
 | Unit tests | Vitest | 5.1.2 |
 | Browser tests | Playwright | 1.65.2 |
 | Runtime for builds | Node.js | 22+ |
@@ -195,7 +195,7 @@ MIT — see [LICENSE](LICENSE).
 - The DAT_33501 prototype PDFs in [`original-reference-material/DAT_33501_Prototype`](original-reference-material/DAT_33501_Prototype), which supplied the visual direction, screen flows, and learning content.
 - [React](https://react.dev/), [Vite](https://vite.dev/), and [React Router](https://reactrouter.com/).
 - [`vite-plugin-pwa`](https://vite-pwa-org.netlify.app/) and [Workbox](https://developer.chrome.com/docs/workbox/) for the installable, offline build.
-- [Fontsource](https://fontsource.org/) for self-hosted Baloo 2 and Caveat.
+- [Fontsource](https://fontsource.org/) for self-hosted Inter and Bricolage Grotesque (SIL Open Font License 1.1).
 - [Vitest](https://vitest.dev/) and [Playwright](https://playwright.dev/) for the test suites.
 
 ## Author

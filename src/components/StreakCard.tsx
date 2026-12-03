@@ -8,17 +8,34 @@ function Medal({ value, active }: { value: ReactNode; active: boolean }) {
       role="img"
       aria-label={active ? `Current streak ${value}` : `Streak milestone ${value}`}
     >
-      <path d="M25 52 16 94 39 81Z" fill={active ? 'var(--gold)' : '#ffcb45'} stroke="var(--ink)" strokeWidth="3" />
-      <path d="M55 52 64 94 41 81Z" fill={active ? 'var(--gold)' : '#ffcb45'} stroke="var(--ink)" strokeWidth="3" />
-      <circle cx="40" cy="36" r="25" fill={active ? 'var(--gold)' : '#ffcb45'} stroke="var(--ink)" strokeWidth="3" />
+      <path
+        d="M25 52 16 94 39 81Z"
+        fill={active ? 'var(--gold)' : '#ffcb45'}
+        stroke="var(--ink-on-amber)"
+        strokeWidth="3"
+      />
+      <path
+        d="M55 52 64 94 41 81Z"
+        fill={active ? 'var(--gold)' : '#ffcb45'}
+        stroke="var(--ink-on-amber)"
+        strokeWidth="3"
+      />
+      <circle
+        cx="40"
+        cy="36"
+        r="25"
+        fill={active ? 'var(--gold)' : '#ffcb45'}
+        stroke="var(--ink-on-amber)"
+        strokeWidth="3"
+      />
       <text
         x="40"
         y="48"
         textAnchor="middle"
-        fontFamily="'Baloo 2', system-ui, sans-serif"
+        fontFamily="'Inter Variable', 'Inter', system-ui, sans-serif"
         fontWeight="800"
         fontSize={active ? 30 : 26}
-        fill="var(--ink)"
+        fill="var(--ink-on-amber)"
       >
         {value}
       </text>

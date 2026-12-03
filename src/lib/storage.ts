@@ -8,8 +8,22 @@ const DATA_KEY = 'coinquest:v1:data'
 const SESSION_KEY = 'coinquest:v1:session'
 const PREFS_KEY = 'coinquest:v1:prefs'
 
+export type ThemePreference = 'system' | 'light' | 'dark'
+
 export interface Prefs {
   sound: boolean
+  theme: ThemePreference
+  reduceMotion: boolean
+}
+
+export const DEFAULT_PREFS: Prefs = {
+  sound: true,
+  theme: 'system',
+  reduceMotion: false
+}
+
+function isThemePreference(value: unknown): value is ThemePreference {
+  return value === 'system' || value === 'light' || value === 'dark'
 }
 
 export function normaliseUsername(username: string): string {
@@ -77,7 +91,13 @@ export function saveSession(accountId: string | null): void {
 }
 
 export function loadPrefs(): Prefs {
-  return readJson<Prefs>(PREFS_KEY) ?? { sound: true }
+  const stored = readJson<Partial<Prefs>>(PREFS_KEY) ?? {}
+  return {
+    sound: typeof stored.sound === 'boolean' ? stored.sound : DEFAULT_PREFS.sound,
+    theme: isThemePreference(stored.theme) ? stored.theme : DEFAULT_PREFS.theme,
+    reduceMotion:
+      typeof stored.reduceMotion === 'boolean' ? stored.reduceMotion : DEFAULT_PREFS.reduceMotion
+  }
 }
 
 export function savePrefs(prefs: Prefs): void {

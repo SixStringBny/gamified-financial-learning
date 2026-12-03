@@ -6,6 +6,7 @@ import { useApp } from './state/AppContext'
 import { LoginPage } from './pages/LoginPage'
 import { SignupPage } from './pages/SignupPage'
 import { HomePage } from './pages/HomePage'
+import { PlayPage } from './pages/PlayPage'
 import { BadgeDetailPage } from './pages/BadgeDetailPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { GeneralKnowledgePage } from './pages/GeneralKnowledgePage'
@@ -56,6 +57,7 @@ function AppRoutes() {
           }
         >
           <Route path="/" element={<HomePage />} />
+          <Route path="/play" element={<PlayPage />} />
           <Route path="/badges/:badgeId" element={<BadgeDetailPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/play/general-knowledge" element={<GeneralKnowledgePage />} />

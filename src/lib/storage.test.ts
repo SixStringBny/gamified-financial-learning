@@ -1,6 +1,30 @@
-import { describe, expect, it } from 'vitest'
-import { createAccount, restoreDemoData, validatePassword, validateUsername } from './storage'
-import { createDemoAccount } from './storage'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import {
+  createAccount,
+  createDemoAccount,
+  DEFAULT_PREFS,
+  loadPrefs,
+  restoreDemoData,
+  savePrefs,
+  validatePassword,
+  validateUsername
+} from './storage'
+
+const PREFS_KEY = 'coinquest:v1:prefs'
+
+function installStorage(initial: Record<string, string> = {}) {
+  const store = new Map(Object.entries(initial))
+  vi.stubGlobal('localStorage', {
+    getItem: (key: string) => store.get(key) ?? null,
+    setItem: (key: string, value: string) => store.set(key, value),
+    removeItem: (key: string) => store.delete(key)
+  })
+  return store
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
 
 describe('account validation', () => {
   it('accepts valid usernames', () => {
@@ -17,6 +41,36 @@ describe('account validation', () => {
   it('requires a six-character password', () => {
     expect(validatePassword('12345')).toContain('6 characters')
     expect(validatePassword('123456')).toBeNull()
+  })
+})
+
+describe('preferences', () => {
+  it('merges defaults into legacy prefs', () => {
+    installStorage({ [PREFS_KEY]: JSON.stringify({ sound: false }) })
+    expect(loadPrefs()).toEqual({ sound: false, theme: 'system', reduceMotion: false })
+  })
+
+  it('defaults to System, sound on and motion enabled when nothing is stored', () => {
+    installStorage()
+    expect(loadPrefs()).toEqual(DEFAULT_PREFS)
+  })
+
+  it('discards invalid theme and motion values', () => {
+    installStorage({
+      [PREFS_KEY]: JSON.stringify({ sound: 'yes', theme: 'midnight', reduceMotion: 'no' })
+    })
+    expect(loadPrefs()).toEqual(DEFAULT_PREFS)
+  })
+
+  it('round-trips the extended prefs object', () => {
+    const store = installStorage()
+    savePrefs({ sound: true, theme: 'dark', reduceMotion: true })
+    expect(JSON.parse(store.get(PREFS_KEY) ?? '{}')).toEqual({
+      sound: true,
+      theme: 'dark',
+      reduceMotion: true
+    })
+    expect(loadPrefs()).toEqual({ sound: true, theme: 'dark', reduceMotion: true })
   })
 })
 

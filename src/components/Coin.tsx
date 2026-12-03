@@ -33,7 +33,7 @@ export function Coin({ size = 120, className, title = 'CoinQuest rand coin' }: C
         x="95"
         y="121"
         textAnchor="middle"
-        fontFamily="'Baloo 2', system-ui, sans-serif"
+        fontFamily="'Inter Variable', 'Inter', system-ui, sans-serif"
         fontWeight="800"
         fontSize="86"
         fill="#c98a00"

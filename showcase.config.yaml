@@ -148,7 +148,7 @@ video:
 overlay:
   background: "rgba(28, 22, 40, 0.94)"
   accent: "#8938d5"
-  font: "Baloo 2, system-ui, sans-serif"
+  font: "Inter Variable, system-ui, sans-serif"
   offsetX: 24
   offsetY: 24
 
