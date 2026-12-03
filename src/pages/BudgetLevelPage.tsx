@@ -2,11 +2,12 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { BudgetResult } from '../components/BudgetResult'
 import { GameIntro } from '../components/GameIntro'
-import { InfoIcon } from '../components/Icons'
+import { ArrowLeftIcon, InfoIcon, LockIcon } from '../components/Icons'
 import { BUDGET_LEVELS, BUDGET_LEVEL_BY_ID } from '../data/content'
 import { formatRand } from '../lib/format'
 import { validateBudget } from '../lib/progress'
 import { playSound, vibrate } from '../lib/sound'
+import { useCountUp } from '../lib/useCountUp'
 import { useApp } from '../state/AppContext'
 import type { BudgetLevel, BudgetResultSummary } from '../types'
 
@@ -27,11 +28,14 @@ export function BudgetLevelPage() {
 
   if (!level) {
     return (
-      <div className="page page--narrow">
-        <h1 className="page-title">Level not found</h1>
-        <Link className="btn btn--primary" to="/budget">
-          Back to budget map
-        </Link>
+      <div className="page budget-empty">
+        <div className="budget-empty__card">
+          <h1 className="page-title">Level not found</h1>
+          <p>That budget level does not exist. Head back to the map and pick a month.</p>
+          <Link className="btn btn--primary" to="/budget">
+            Back to budget map
+          </Link>
+        </div>
       </div>
     )
   }
@@ -52,6 +56,11 @@ function BudgetLevelContent({ level }: { level: BudgetLevel }) {
   const assigned = Object.values(allocations).reduce((sum, value) => sum + value, 0)
   const left = available - assigned
   const savings = allocations[level.savingsKey] ?? 0
+  const levelNumber = BUDGET_LEVELS.findIndex((item) => item.id === level.id) + 1
+  const assignedPercent =
+    available > 0 ? Math.min(100, Math.round((assigned / available) * 100)) : 0
+  const shownIncome = useCountUp(level.income, 520)
+  const shownAvailable = useCountUp(available, 520)
 
   if (!account) return null
 
@@ -60,12 +69,19 @@ function BudgetLevelContent({ level }: { level: BudgetLevel }) {
 
   if (isLocked) {
     return (
-      <div className="page page--narrow budget-locked">
-        <h1 className="page-title">Level locked</h1>
-        <p>Clear level {level.id - 1} first to unlock {level.title}.</p>
-        <Link className="btn btn--primary" to="/budget">
-          Back to budget map
-        </Link>
+      <div className="page budget-empty">
+        <div className="budget-empty__card">
+          <span className="budget-empty__icon" aria-hidden="true">
+            <LockIcon size={28} />
+          </span>
+          <h1 className="page-title">Level locked</h1>
+          <p>
+            Clear level {level.id - 1} first to unlock {level.title}.
+          </p>
+          <Link className="btn btn--primary" to="/budget">
+            Back to budget map
+          </Link>
+        </div>
       </div>
     )
   }
@@ -139,12 +155,18 @@ function BudgetLevelContent({ level }: { level: BudgetLevel }) {
     )
   }
 
+  const remainingState = left < 0 ? 'is-overspent' : left === 0 ? 'is-zero' : 'is-positive'
+
   return (
     <div className="budget-level-page">
       <div className="game-topline">
         <button type="button" className="text-back" onClick={() => navigate('/budget')}>
-          &larr; Budget map
+          <ArrowLeftIcon size={18} />
+          <span className="text-back__label">Budget map</span>
         </button>
+        <span className="game-progress">
+          Level {levelNumber} of {BUDGET_LEVELS.length}
+        </span>
         <button
           type="button"
           className="icon-button icon-button--small"
@@ -161,29 +183,54 @@ function BudgetLevelContent({ level }: { level: BudgetLevel }) {
         <p className="budget-level__blurb">{level.blurb}</p>
       </header>
 
-      <section className="budget-income-card">
-        <div>
+      <section className="budget-income-card" aria-label="Monthly income">
+        <div className="budget-income-card__primary">
           <span>Monthly income</span>
-          <strong>{formatRand(level.income)}</strong>
+          <strong>{formatRand(shownIncome)}</strong>
         </div>
-        <div>
+        <div className="budget-income-card__secondary">
           <span>After fixed bills</span>
-          <strong>{formatRand(available)}</strong>
+          <strong>{formatRand(shownAvailable)}</strong>
         </div>
       </section>
 
-      <section className="budget-fixed" aria-label="Fixed bills">
-        {level.fixed.map((item) => (
-          <div key={item.label} className="budget-fixed__row">
-            <span>{item.label}</span>
-            <span>&minus;{formatRand(item.amount)}</span>
-          </div>
-        ))}
+      <section className="budget-fixed" aria-labelledby="budget-fixed-title">
+        <div className="budget-fixed__head">
+          <h2 id="budget-fixed-title">Fixed bills</h2>
+          <span>&minus;{formatRand(fixedTotal)}</span>
+        </div>
+        <ul className="budget-fixed__list">
+          {level.fixed.map((item) => (
+            <li key={item.label} className="budget-fixed__row">
+              <span>{item.label}</span>
+              <span>&minus;{formatRand(item.amount)}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <div className="budget-remaining-strip">
-        <span>Left to assign</span>
-        <strong className={left === 0 ? 'is-zero' : ''}>{formatRand(left)}</strong>
+      <div className={`budget-remaining-strip ${remainingState}`}>
+        <div className="budget-remaining__row">
+          <span className="budget-remaining__label">Left to assign</span>
+          <strong>{formatRand(left)}</strong>
+        </div>
+        <div
+          className="budget-progress budget-progress--remaining"
+          role="progressbar"
+          aria-label="Rand assigned from available income"
+          aria-valuemin={0}
+          aria-valuemax={available}
+          aria-valuenow={Math.min(assigned, available)}
+        >
+          <span className="budget-progress__fill" style={{ width: `${assignedPercent}%` }} />
+        </div>
+        <p className="budget-remaining__caption">
+          {left === 0
+            ? 'Every rand has a job.'
+            : left < 0
+              ? `Over by ${formatRand(Math.abs(left))}.`
+              : `${formatRand(assigned)} of ${formatRand(available)} assigned.`}
+        </p>
       </div>
 
       <section className="budget-rows" aria-label="Budget categories">
@@ -192,8 +239,11 @@ function BudgetLevelContent({ level }: { level: BudgetLevel }) {
           return (
             <div key={category.key} className="budget-row">
               <div className="budget-row__meta">
-                <span className="budget-row__name">{category.name}</span>
-                <span className="budget-row__min">Min {formatRand(category.minimum)}</span>
+                <span className="budget-row__label">
+                  <span className="budget-row__name">{category.name}</span>
+                  <span className="budget-row__min">Minimum {formatRand(category.minimum)}</span>
+                </span>
+                <span className="budget-row__value">{formatRand(value)}</span>
               </div>
               <div className="budget-row__controls">
                 <button
@@ -205,7 +255,6 @@ function BudgetLevelContent({ level }: { level: BudgetLevel }) {
                 >
                   &minus;
                 </button>
-                <span className="budget-row__value">{formatRand(value)}</span>
                 <button
                   type="button"
                   className="stepper"
@@ -231,8 +280,11 @@ function BudgetLevelContent({ level }: { level: BudgetLevel }) {
 
         <div className="budget-row budget-row--savings">
           <div className="budget-row__meta">
-            <span className="budget-row__name">Savings</span>
-            <span className="budget-row__min">Target {formatRand(level.savingsTarget)}</span>
+            <span className="budget-row__label">
+              <span className="budget-row__name">Savings</span>
+              <span className="budget-row__min">Target {formatRand(level.savingsTarget)}</span>
+            </span>
+            <span className="budget-row__value">{formatRand(savings)}</span>
           </div>
           <div className="budget-row__controls">
             <button
@@ -244,7 +296,6 @@ function BudgetLevelContent({ level }: { level: BudgetLevel }) {
             >
               &minus;
             </button>
-            <span className="budget-row__value">{formatRand(savings)}</span>
             <button
               type="button"
               className="stepper"
@@ -267,17 +318,16 @@ function BudgetLevelContent({ level }: { level: BudgetLevel }) {
         </div>
       </section>
 
-      {error && (
-        <p className="form-error" role="alert">
-          {error}
-        </p>
-      )}
+      <div className="budget-level__feedback" role={error ? 'alert' : undefined}>
+        {error && <p className="form-error">{error}</p>}
+        <p className="budget-level__hint">{level.hint}</p>
+      </div>
 
-      <p className="budget-level__hint">{level.hint}</p>
-
-      <button type="button" className="btn btn--gold btn--block budget-save" onClick={save}>
-        Save R100
-      </button>
+      <div className="budget-level__actions">
+        <button type="button" className="btn btn--gold btn--block budget-save" onClick={save}>
+          Save R100
+        </button>
+      </div>
 
       {showIntro && <GameIntro game="budget" onDismiss={dismissIntro} />}
     </div>

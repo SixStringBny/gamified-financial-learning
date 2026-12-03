@@ -10,6 +10,7 @@
 | [ADR-0004](0004-pwa-prompt-updates.md) | [Ship an Installable PWA with Prompt-Based Updates](0004-pwa-prompt-updates.md) | Accepted | 2026-12-03 |
 | [ADR-0005](0005-centralized-typed-content.md) | [Keep Content and Tuning Constants in One Typed Module](0005-centralized-typed-content.md) | Accepted | 2026-12-03 |
 | [ADR-0006](0006-pure-progression-engine.md) | [Implement Progression as Pure Functions that Return a Summary](0006-pure-progression-engine.md) | Accepted | 2026-12-03 |
+| [ADR-0007](0007-token-based-ui-and-theme.md) | [Adopt a Token-Based UI, Self-Hosted Type and Light/Dark Themes](0007-token-based-ui-and-theme.md) | Accepted | 2026-12-03 |
 
 ## Rules
 

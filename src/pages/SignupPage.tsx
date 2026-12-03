@@ -16,6 +16,7 @@ export function SignupPage() {
   const [confirm, setConfirm] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const errorId = 'signup-error'
 
   if (account && !addMode) return <Navigate to="/" replace />
 
@@ -46,47 +47,61 @@ export function SignupPage() {
           Cancel and go back
         </Link>
       )}
-      <h1 className="auth__title">{addMode ? 'Add account' : 'Make an account'}</h1>
-      <form className="auth__form" onSubmit={submit} noValidate>
-        <label className="visually-hidden" htmlFor="signup-username">
-          Username
-        </label>
-        <input
-          id="signup-username"
-          className="field__input"
-          value={username}
-          onChange={(event) => setUsername(event.target.value)}
-          placeholder="Username"
-          autoComplete="username"
-          autoCapitalize="none"
-          spellCheck={false}
-        />
+      <h1 className="auth__title">{addMode ? 'Add account' : 'Create your account'}</h1>
+      <p className="auth__subtitle">
+        {addMode ? 'Add another local profile to this device.' : 'Start your financial journey.'}
+      </p>
+
+      <form className="auth__form" onSubmit={submit} noValidate aria-busy={busy}>
+        <div className="field">
+          <label className="field__label" htmlFor="signup-username">
+            Username
+          </label>
+          <input
+            id="signup-username"
+            className="field__input"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
+            placeholder="Choose a username"
+            autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
+            aria-invalid={Boolean(error)}
+            aria-describedby={`signup-username-helper${error ? ` ${errorId}` : ''}`}
+          />
+          <span className="field__helper" id="signup-username-helper">
+            3–20 characters; letters, numbers or underscores.
+          </span>
+        </div>
         <PasswordField
           label="Password"
           value={password}
           onChange={setPassword}
           autoComplete="new-password"
+          placeholder="Choose a password"
+          helper="At least 6 characters."
+          describedBy={error ? errorId : undefined}
         />
         <PasswordField
           label="Confirm password"
           value={confirm}
           onChange={setConfirm}
           autoComplete="new-password"
-          placeholder="Confirm password"
+          placeholder="Repeat your password"
+          describedBy={error ? errorId : undefined}
         />
+
         {error && (
-          <p className="form-error" role="alert">
+          <p className="form-error" id={errorId} role="alert">
             {error}
           </p>
         )}
-        <button type="submit" className="btn btn--gold btn--block auth__submit" disabled={busy}>
-          {busy ? 'Creating\u2026' : 'Do It!'}
+
+        <button type="submit" className="btn btn--primary btn--block auth__submit" disabled={busy}>
+          {busy ? 'Creating…' : 'Create account'}
         </button>
       </form>
-      <p className="auth__tagline">Start your financial journey</p>
-      <p className="auth__footnote">
-        Educational prototype. Not financial advice. Everything stays on this device; local accounts are not secure.
-      </p>
+
       {!addMode && (
         <p className="auth__switch">
           Already have an account?{' '}

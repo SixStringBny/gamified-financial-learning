@@ -41,25 +41,34 @@ Usernames are case-insensitive for sign-in but keep the capitalisation you typed
 
 ### Add another local account
 
-Open the profile menu in the top-right, choose **Add Account**, and complete the signup form. Accounts are separate: XP, badges, streaks, and settings do not cross over.
+Open the profile menu in the top-right, choose **Add account**, and complete the signup form. Accounts are separate for profile, XP, badges and streaks. Appearance and preference settings (theme, reduced motion, sound) are shared across accounts on this device.
 
 ## Main Workflows
 
 ### Home
 
-Home has three sections:
+Home leads with the next useful action:
 
-- **Badges** — a horizontally scrollable strip of six badges. Earned badges are full colour; locked badges show a lock marker.
-- **Streak** — the current daily streak with the previous and next milestone.
-- **Mini-Games** — three buttons: **Play General Knowledge Test**, **Play Quick Time Choice**, and **Play Budget Testing**.
+- **Next up hero** — the recommended game or budget level, with a short reason and a primary button. It changes with your progress.
+- **XP panel** — your level, progress within the level, and XP still needed for the next one.
+- **Streak** — a seven-day strip showing which days counted, plus the current streak message.
+- **Badges** — all six badges with names and `Earned` or `Locked` labels. Select one to open its detail page.
+- **Games** — cards for General Knowledge, Quick Time Choice and Budget Testing, with duration and your best score or progress. Select **All games** for the full Play hub.
 
-Tap a badge to open its detail page. An earned badge shows the date it was earned; a locked badge shows **How to unlock**.
+The header shows your level (`Lv N`) and a progress bar for XP within the current level. Use the bottom tab bar on mobile or the left rail on desktop for **Home**, **Play**, **Budget** and **Settings**. The profile button in the header opens availability, work location, status, Settings, Add account and Sign out.
 
-The header shows your level (`Lv N`) and a progress bar for XP within the current level. Open the menu button for navigation, or the profile button for profile shortcuts.
+### Navigation
+
+- **Home** — next action, XP, streak, badges and game cards.
+- **Play** — the full game hub at `/play`; each card opens one game.
+- **Budget** — the six-level budget map.
+- **Settings** — appearance, preferences, profile, progress, account and about.
+
+The current destination is marked in the navigation. Browser Back returns to the previous screen, and deep links such as `/#/budget/13` work because the app uses `HashRouter`.
 
 ### General Knowledge
 
-1. Open **Play General Knowledge Test**.
+1. Open **Play**, then choose **General Knowledge**.
 2. Read the rules and select **Got it**. You can reopen the rules with the info button during a run.
 3. Answer 10 questions drawn from a 20-question bank. Each has three options and no timer.
 4. After each answer, the correct option is marked and an explanation appears. Select **Next question**, or **See results** on the last question.
@@ -68,7 +77,7 @@ The header shows your level (`Lv N`) and a progress bar for XP within the curren
 
 ### Quick Time Choice
 
-1. Open **Play Quick Time Choice**.
+1. Open **Play**, then choose **Quick Time Choice**.
 2. Read the rules and select **Got it**.
 3. Answer 10 rapid-fire questions. Each question has a 15-second countdown.
 4. A correct answer earns XP and a speed bonus. The faster you answer, the larger the bonus, up to +5 XP per correct answer.
@@ -79,12 +88,12 @@ The header shows your level (`Lv N`) and a progress bar for XP within the curren
 
 Budget Testing is a six-level map, numbered 11 to 16. Clear a level to unlock the next one.
 
-1. Open **Play Budget Testing**.
-2. Select the current level. Locked levels show a lock and a message telling you which level to clear first.
+1. Open **Play**, then choose **Budget Testing**.
+2. Select the current level card. Locked cards say `Locked` and name the level you must clear first; selecting one shows a message.
 3. Read the level rules and select **Got it**.
 4. Review the monthly income and fixed bills. Fixed bills are already deducted; the remaining amount is what you can assign.
 5. Use **+** and **−** to move money in R50 steps, or **Fill** to assign all remaining money to a category.
-6. Meet every category minimum, assign every rand so **Left to assign** is R0, and put at least R100 into **Savings**.
+6. Meet every category minimum, assign every rand so **Left to assign** is R0, and put at least R100 into **Savings**. The remaining strip and Save button stay visible while you scroll on mobile.
 7. Select **Save R100**. If a rule is unmet, an error explains what to fix. If it passes, the level is marked cleared.
 8. Choose **Next: Level N**, **Back to budget map**, or **Replay this level**.
 
@@ -127,13 +136,16 @@ The daily streak advances on the first completed game of each local calendar day
 The profile menu (top-right) provides:
 
 - **Available** — a local status toggle shown only to you.
-- **Set Work Location** — choose a suggested city or type your own.
-- **Set status message** — up to 60 characters.
+- **Work location** — choose a suggested city or type your own.
+- **Status message** — up to 60 characters.
 - **Settings** — opens the full settings page.
-- **Add Account** — creates another local account.
+- **Add account** — creates another local account.
+- **Sign out** — keeps your data on the device.
 
 Settings lets you:
 
+- Choose **System**, **Light** or **Dark** under **Appearance**. System follows your operating system; the choice is saved on this device and applies across local accounts.
+- Turn **Reduce motion** on or off. CoinQuest also respects your operating-system reduced-motion setting, and either one is enough to minimise animations.
 - Change your **username** (same 3–20 character rules).
 - **Change password** (current password plus a new one of at least 6 characters).
 - Set or clear your **work location** and **status message**.
@@ -143,6 +155,8 @@ Settings lets you:
 - **Sign out** — keeps your data on the device.
 - **Delete account** — permanently removes the account after you type its username to confirm.
 - Read the app version, the prototype disclaimer, and the repository link.
+
+Appearance and preference changes apply immediately. If **System** is selected while the operating system changes between light and dark, CoinQuest follows the change without a reload.
 
 ## Offline and Reconnect Behavior
 
@@ -158,28 +172,30 @@ Settings lets you:
 - **Toasts** confirm saved changes such as an updated username or password.
 - **Inline errors** explain sign-in, signup, password, and budget-validation problems. They use an alert role so assistive technology announces them.
 - **Result screens** announce scores, XP breakdowns, new badges, streak advances, and level-ups.
-- **Streak card** shows the current milestone and the next one.
+- **Streak strip** shows which days counted and the current streak message.
 - **Update banner** announces a ready update without forcing it.
 - CoinQuest does not send push notifications, email, or SMS.
 
 ## Attachments or Other Data
 
-There are no attachments, uploads, or file imports. The only data you create is your local account profile, progress, and sound preference. The [Privacy and Data Handling](#privacy-and-data-handling) section explains where it lives.
+There are no attachments, uploads, or file imports. The only data you create is your local account profile, progress, and appearance preferences (sound, theme and reduced motion). The [Privacy and Data Handling](#privacy-and-data-handling) section explains where it lives.
 
 ## Accessibility and Mobile Use
 
-CoinQuest targets WCAG 2.1 AA for the controls it ships:
+CoinQuest targets WCAG 2.2 AA for the controls it ships:
 
 - Tap targets are at least 44px.
 - Keyboard focus is visible, and fields have labels.
 - Native dialogs and sheets trap focus; **Escape** closes every overlay.
 - `aria-live` regions announce scores, XP, toasts, and status changes.
-- Locked badges use a lock marker, not colour alone.
+- Locked badges use a lock marker and a `Locked` label, not colour alone.
+- Budget and quiz states pair colour with text and icons.
 - The gold button text is dark for contrast.
-- Reduced-motion preferences make the coin spin, pulses, sheet slides, and transitions instant.
-- The layout is responsive down to a 320px viewport.
+- Reduced-motion preferences, from the operating system or the **Reduce motion** switch in Settings, make transitions, pulses, sheet slides, and celebrations instant.
+- **System** theme follows the operating system; **Light** and **Dark** are explicit choices.
+- The layout is responsive down to a 320px viewport and holds at 200% zoom.
 
-If you use a screen reader, start at the page heading and use the menu button to navigate. Game options are ordinary buttons and can be activated with Enter or Space.
+If you use a screen reader, start at the page heading and use the bottom tab bar or side rail to navigate. Game options are ordinary buttons and can be activated with Enter or Space.
 
 ## Privacy and Data Handling
 
@@ -203,11 +219,13 @@ If you use a screen reader, start at the page heading and use the menu button to
 | **Save R100** shows a budget error | Assign every rand, meet every category minimum, and keep at least R100 in Savings. |
 | Quick Time Choice seems stuck | Wait for the brief feedback delay, or let the 15-second timer expire. The next question loads automatically. |
 | Sound does not play | Check **Settings → Preferences → Sound effects**, and check the device or browser volume. Some browsers require a tap before audio starts. |
+| A theme change did not stick | Set the theme under **Settings → Appearance**; **System** follows the operating system, so it can change on its own. The choice applies to this browser, not to a cloud profile. |
+| Animations still play | Turn on **Settings → Preferences → Reduce motion**. If it is already on, the operating system setting may also need attention; CoinQuest reduces motion when either setting asks for it. |
 | The screen looks cramped | The app is designed for 320px and wider. Rotate to portrait or widen the window; if text is still clipped, report the viewport size. |
 
 ## Getting Help
 
 - Report a bug or ask a question in the [GitHub issue tracker](https://github.com/SixStringBny/gamified-financial-learning/issues).
 - Read the [README](../README.md) for the feature overview and local setup.
-- Read the [release notes](releases/0.1.0.md) for the current version and validation status.
+- Read the [release notes](releases/0.2.0.md) for the current version and validation status.
 - If you are deploying or maintaining the app, use the [administrator guide](admin-guide.md).

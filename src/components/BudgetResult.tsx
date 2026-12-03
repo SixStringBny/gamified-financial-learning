@@ -1,5 +1,7 @@
 import type { BadgeDefinition, BudgetResultSummary } from '../types'
 import { BadgeTile } from './BadgeTile'
+import { Confetti } from './Confetti'
+import { useCountUp } from '../lib/useCountUp'
 
 interface BudgetResultProps {
   levelTitle: string
@@ -23,18 +25,24 @@ function BadgeRow({ badge }: { badge: BadgeDefinition }) {
 }
 
 export function BudgetResult({ levelTitle, summary, onMap, onReplay, onNext, nextLevelLabel }: BudgetResultProps) {
+  const celebrated = summary.levelAfter > summary.levelBefore || summary.newBadges.length > 0
+  const shownXp = useCountUp(summary.xpEarned)
+
   return (
-    <div className="result">
-      <p className="result__eyebrow">{levelTitle}</p>
-      <p className="result__score result__score--text" aria-live="polite">
-        Level cleared!
-      </p>
-      <p className="result__best">{summary.message}</p>
+    <div className="result result--budget" data-celebration={celebrated ? 'on' : undefined}>
+      <Confetti active={celebrated} />
+      <div className="result__hero">
+        <p className="result__eyebrow">{levelTitle}</p>
+        <h1 className="result__score result__score--text" aria-live="polite">
+          Level cleared!
+        </h1>
+        <p className="result__best">{summary.message}</p>
+      </div>
 
       <div className="result__card">
         <div className="result__xp">
           <span>XP earned</span>
-          <strong>+{summary.xpEarned}</strong>
+          <strong>+{shownXp}</strong>
         </div>
         {summary.breakdown.length > 0 ? (
           <ul className="result__breakdown">
@@ -51,11 +59,13 @@ export function BudgetResult({ levelTitle, summary, onMap, onReplay, onNext, nex
       </div>
 
       {summary.levelAfter > summary.levelBefore && (
-        <p className="result__levelup">Level up! You are now level {summary.levelAfter}.</p>
+        <p className="result__levelup" data-celebration-hook="level-up">
+          Level up! You are now level {summary.levelAfter}.
+        </p>
       )}
 
       {summary.newBadges.length > 0 && (
-        <div className="result__badges">
+        <div className="result__badges" data-celebration-hook="badge">
           <h2>New badges</h2>
           <ul>
             {summary.newBadges.map((badge) => (
@@ -71,7 +81,7 @@ export function BudgetResult({ levelTitle, summary, onMap, onReplay, onNext, nex
             Next: {nextLevelLabel}
           </button>
         )}
-        <button type="button" className="btn btn--ghost btn--block" onClick={onMap}>
+        <button type="button" className="btn btn--secondary btn--block" onClick={onMap}>
           Back to budget map
         </button>
         <button type="button" className="btn btn--ghost btn--block" onClick={onReplay}>

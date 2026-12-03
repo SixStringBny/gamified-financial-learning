@@ -1,5 +1,8 @@
 import type { BadgeDefinition, GameResultSummary } from '../types'
 import { BadgeTile } from './BadgeTile'
+import { CheckIcon, FlameIcon } from './Icons'
+import { Confetti } from './Confetti'
+import { useCountUp } from '../lib/useCountUp'
 
 interface QuizResultProps {
   title: string
@@ -24,22 +27,33 @@ function NewBadgeRow({ badge }: { badge: BadgeDefinition }) {
 }
 
 export function QuizResult({ title, score, total, summary, onRetry, onHome, extraStat }: QuizResultProps) {
+  const celebrated = summary.levelAfter > summary.levelBefore || summary.newBadges.length > 0
+  const shownScore = useCountUp(score)
+  const shownXp = useCountUp(summary.xpEarned)
+
   return (
-    <div className="result">
-      <p className="result__eyebrow">{title}</p>
-      <p className="result__score" aria-live="polite">
-        {score}
-        <span>/{total}</span>
-      </p>
-      {typeof summary.bestScore === 'number' && (
-        <p className="result__best">Best score: {summary.bestScore}/{total}</p>
-      )}
-      {extraStat && <p className="result__best">{extraStat}</p>}
+    <div className="result" data-celebration={celebrated ? 'on' : undefined}>
+      <Confetti active={celebrated} />
+      <div className="result__hero">
+        <h1 className="result__eyebrow">{title}</h1>
+        <p className="result__score" aria-live="polite">
+          {shownScore}
+          <span>/{total}</span>
+        </p>
+        <div className="result__stats">
+          {typeof summary.bestScore === 'number' && (
+            <span className="status-pill">
+              Best score: {summary.bestScore}/{total}
+            </span>
+          )}
+          {extraStat && <span className="status-pill status-pill--primary">{extraStat}</span>}
+        </div>
+      </div>
 
       <div className="result__card">
         <div className="result__xp">
           <span>XP earned</span>
-          <strong>+{summary.xpEarned}</strong>
+          <strong>+{shownXp}</strong>
         </div>
         <ul className="result__breakdown">
           {summary.breakdown.map((item, index) => (
@@ -51,13 +65,19 @@ export function QuizResult({ title, score, total, summary, onRetry, onHome, extr
         </ul>
       </div>
 
-      {summary.streak.advanced && (
-        <p className="result__streak">Streak day {summary.streak.count} — keep it going.</p>
-      )}
+      <div className="result__notices">
+        {summary.streak.advanced && (
+          <p className="result__streak">
+            <FlameIcon size={18} /> Streak day {summary.streak.count} — keep it going.
+          </p>
+        )}
 
-      {summary.levelAfter > summary.levelBefore && (
-        <p className="result__levelup">Level up! You are now level {summary.levelAfter}.</p>
-      )}
+        {summary.levelAfter > summary.levelBefore && (
+          <p className="result__levelup" data-celebration-hook="level-up">
+            <CheckIcon size={18} /> Level up! You are now level {summary.levelAfter}.
+          </p>
+        )}
+      </div>
 
       {summary.newBadges.length > 0 && (
         <div className="result__badges">
@@ -71,10 +91,10 @@ export function QuizResult({ title, score, total, summary, onRetry, onHome, extr
       )}
 
       <div className="result__actions">
-        <button type="button" className="btn btn--gold btn--block" onClick={onRetry}>
+        <button type="button" className="btn btn--primary btn--block" onClick={onRetry}>
           Play again
         </button>
-        <button type="button" className="btn btn--ghost btn--block" onClick={onHome}>
+        <button type="button" className="btn btn--secondary btn--block" onClick={onHome}>
           Back to home
         </button>
       </div>

@@ -13,6 +13,7 @@ export function LoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const errorId = 'login-error'
 
   if (account) return <Navigate to="/" replace />
 
@@ -45,45 +46,55 @@ export function LoginPage() {
 
   return (
     <AuthShell variant="login">
-      <h1 className="auth__title">Sign-In</h1>
-      <form className="auth__form" onSubmit={submit} noValidate>
-        <label className="visually-hidden" htmlFor="login-username">
-          Username
-        </label>
-        <input
-          id="login-username"
-          className="field__input"
-          value={username}
-          onChange={(event) => setUsername(event.target.value)}
-          placeholder="Username"
-          autoComplete="username"
-          autoCapitalize="none"
-          spellCheck={false}
-        />
+      <h1 className="auth__title">Welcome back</h1>
+      <p className="auth__subtitle">Sign in to pick up where you left off.</p>
+
+      <form className="auth__form" onSubmit={submit} noValidate aria-busy={busy}>
+        <div className="field">
+          <label className="field__label" htmlFor="login-username">
+            Username
+          </label>
+          <input
+            id="login-username"
+            className="field__input"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
+            placeholder="Your username"
+            autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? errorId : undefined}
+          />
+        </div>
         <PasswordField
           label="Password"
           value={password}
           onChange={setPassword}
           autoComplete="current-password"
+          placeholder="Your password"
+          describedBy={error ? errorId : undefined}
         />
+
         {error && (
-          <p className="form-error" role="alert">
+          <p className="form-error" id={errorId} role="alert">
             {error}
           </p>
         )}
-        <button type="submit" className="btn btn--gold btn--block auth__submit" disabled={busy}>
-          {busy ? 'Logging in\u2026' : 'Login!'}
+
+        <button type="submit" className="btn btn--primary btn--block auth__submit" disabled={busy}>
+          {busy ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
 
-      <button type="button" className="auth__demo" onClick={demo} disabled={busy}>
+      <button type="button" className="btn btn--secondary btn--block auth__demo" onClick={demo} disabled={busy}>
         Try the demo
       </button>
 
       <p className="auth__switch">
-        No Login?{' '}
+        New to CoinQuest?{' '}
         <Link to="/signup" className="auth__switch-link">
-          Sign up Now!
+          Create an account
         </Link>
       </p>
     </AuthShell>

@@ -22,7 +22,7 @@ import {
   validatePassword,
   validateUsername
 } from '../lib/storage'
-import type { Prefs } from '../lib/storage'
+import type { Prefs, ThemePreference } from '../lib/storage'
 import { applyPwaUpdate, registerPwa } from '../lib/pwa'
 import type {
   Account,
@@ -60,6 +60,8 @@ interface AppContextValue {
   restoreDemo: () => void
   deleteCurrentAccount: () => void
   setSound: (enabled: boolean) => void
+  setTheme: (theme: ThemePreference) => void
+  setReduceMotion: (enabled: boolean) => void
   refreshApp: () => void
 }
 
@@ -107,6 +109,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     registerPwa(() => setNeedRefresh(true))
   }, [])
+
+  // Single place that applies appearance preferences to the document. CSS follows
+  // data-theme="system" through prefers-color-scheme; JS only keeps theme-color in step.
+  useEffect(() => {
+    const root = document.documentElement
+    root.dataset.theme = prefs.theme
+    root.dataset.motion = prefs.reduceMotion ? 'reduce' : 'default'
+
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const meta = document.querySelector('meta[name="theme-color"]')
+    const applyThemeColour = () => {
+      const resolved =
+        prefs.theme === 'system' ? (media.matches ? 'dark' : 'light') : prefs.theme
+      meta?.setAttribute('content', resolved === 'dark' ? '#0f0c16' : '#f5f3fa')
+    }
+
+    applyThemeColour()
+    if (prefs.theme === 'system') media.addEventListener('change', applyThemeColour)
+    return () => media.removeEventListener('change', applyThemeColour)
+  }, [prefs.theme, prefs.reduceMotion])
 
   const account = useMemo(
     () => data.accounts.find((item) => item.id === currentAccountId) ?? null,
@@ -270,6 +292,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setPrefs((previous) => ({ ...previous, sound: enabled }))
   }, [])
 
+  const setTheme = useCallback((theme: ThemePreference) => {
+    setPrefs((previous) => ({ ...previous, theme }))
+  }, [])
+
+  const setReduceMotion = useCallback((enabled: boolean) => {
+    setPrefs((previous) => ({ ...previous, reduceMotion: enabled }))
+  }, [])
+
   const refreshApp = useCallback(() => {
     applyPwaUpdate()
   }, [])
@@ -296,6 +326,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       restoreDemo,
       deleteCurrentAccount,
       setSound,
+      setTheme,
+      setReduceMotion,
       refreshApp
     }),
     [
@@ -319,6 +351,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       restoreDemo,
       deleteCurrentAccount,
       setSound,
+      setTheme,
+      setReduceMotion,
       refreshApp
     ]
   )

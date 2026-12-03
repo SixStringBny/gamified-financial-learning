@@ -1,7 +1,7 @@
 import type { BadgeDefinition, BadgeId, BudgetLevel, GameId, Question } from '../types'
 
 export const APP_NAME = 'CoinQuest'
-export const APP_VERSION = '0.1.0'
+export const APP_VERSION = '0.2.0'
 export const REPO_URL = 'https://github.com/SixStringBny/gamified-financial-learning'
 
 export const LEVEL_BASE_XP = 100

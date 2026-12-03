@@ -28,7 +28,7 @@ scenes:
     viewport: mobile
     steps:
       - goto: /#/login
-      - waitFor: { role: heading, name: Sign-In }
+      - waitFor: { role: heading, name: Welcome back }
       - wait: 300
       - screenshot: 01-login
 
@@ -36,22 +36,24 @@ scenes:
     viewport: mobile
     steps:
       - goto: /#/login
-      - waitFor: { role: heading, name: Sign-In }
+      - waitFor: { role: heading, name: Welcome back }
       - click: { role: button, name: Try the demo }
-      - waitFor: { role: heading, name: Badges }
+      - waitFor: { role: heading, name: Hi, demo }
       - wait: 500
       - screenshot: { name: 02-home, fullPage: true }
 
-      - click: { role: button, name: Play General Knowledge Test }
+      - goto: /#/play
+      - waitFor: { role: heading, name: Choose a game }
+      - click: { role: link, name: General Knowledge }
       - waitFor: { role: button, name: Got it }
       - click: { role: button, name: Got it }
       - waitFor: { text: "Question 1 of 10" }
       - wait: 300
       - screenshot: 03-general-knowledge
 
-      - goto: /#/
-      - waitFor: { role: heading, name: Badges }
-      - click: { role: button, name: Play Quick Time Choice }
+      - goto: /#/play
+      - waitFor: { role: heading, name: Choose a game }
+      - click: { role: link, name: Quick Time Choice }
       - waitFor: { role: button, name: Got it }
       - click: { role: button, name: Got it }
       - waitFor: { text: "Question 1 of 10" }
@@ -62,10 +64,12 @@ scenes:
     viewport: mobile
     steps:
       - goto: /#/login
-      - waitFor: { role: heading, name: Sign-In }
+      - waitFor: { role: heading, name: Welcome back }
       - click: { role: button, name: Try the demo }
-      - waitFor: { role: heading, name: Badges }
-      - click: { role: button, name: Play Budget Testing }
+      - waitFor: { role: heading, name: Hi, demo }
+      - goto: /#/play
+      - waitFor: { role: heading, name: Choose a game }
+      - click: { role: link, name: Budget Testing }
       - waitFor: { text: "Level 13 · Getting Around" }
       - wait: 400
       - screenshot: { name: 05-budget-map, fullPage: true }
@@ -81,9 +85,9 @@ scenes:
     viewport: mobile
     steps:
       - goto: /#/login
-      - waitFor: { role: heading, name: Sign-In }
+      - waitFor: { role: heading, name: Welcome back }
       - click: { role: button, name: Try the demo }
-      - waitFor: { role: heading, name: Badges }
+      - waitFor: { role: heading, name: Hi, demo }
       - click: { role: button, name: "Getting Started!" }
       - waitFor: { text: "Earned" }
       - wait: 300
@@ -93,9 +97,9 @@ scenes:
     viewport: desktop
     steps:
       - goto: /#/login
-      - waitFor: { role: heading, name: Sign-In }
+      - waitFor: { role: heading, name: Welcome back }
       - click: { role: button, name: Try the demo }
-      - waitFor: { role: heading, name: Badges }
+      - waitFor: { role: heading, name: Hi, demo }
       - wait: 500
       - screenshot: { name: 08-home-desktop, fullPage: true }
 
@@ -105,14 +109,16 @@ gif:
   fps: 6
   steps:
     - caption: [1, "CoinQuest", "Money skills, learned by playing"]
-    - waitFor: { role: heading, name: Sign-In }
+    - waitFor: { role: heading, name: Welcome back }
     - wait: 900
     - click: { role: button, name: Try the demo }
-    - waitFor: { role: heading, name: Badges }
+    - waitFor: { role: heading, name: Hi, demo }
     - wait: 500
-    - caption: [2, "Home", "Badges, a daily streak and three mini-games"]
+    - caption: [2, "Home", "A next action, a weekly streak and named badges"]
     - wait: 900
-    - click: { role: button, name: Play General Knowledge Test }
+    - goto: /#/play
+    - waitFor: { role: heading, name: Choose a game }
+    - click: { role: link, name: General Knowledge }
     - waitFor: { role: button, name: Got it }
     - click: { role: button, name: Got it }
     - waitFor: { text: "Question 1 of 10" }
@@ -123,7 +129,9 @@ gif:
     - wait: 700
     - caption: [4, "Learn from feedback", "See why the answer is right, then keep going"]
     - wait: 900
-    - goto: /#/budget
+    - goto: /#/play
+    - waitFor: { role: heading, name: Choose a game }
+    - click: { role: link, name: Budget Testing }
     - waitFor: { text: "Level 13 · Getting Around" }
     - wait: 500
     - caption: [5, "Budget Testing", "Six months, six budgets, every rand assigned"]
@@ -148,7 +156,7 @@ video:
 overlay:
   background: "rgba(28, 22, 40, 0.94)"
   accent: "#8938d5"
-  font: "Baloo 2, system-ui, sans-serif"
+  font: "Inter Variable, system-ui, sans-serif"
   offsetX: 24
   offsetY: 24
 

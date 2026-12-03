@@ -2,8 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { GameIntro } from '../components/GameIntro'
 import { GameTransition } from '../components/GameTransition'
-import { InfoIcon } from '../components/Icons'
+import { ClockIcon } from '../components/Icons'
 import { QuizResult } from '../components/QuizResult'
+import { FeedbackPanel } from '../components/quiz/FeedbackPanel'
+import { GameTopline } from '../components/quiz/GameTopline'
+import { OptionButton } from '../components/quiz/OptionButton'
+import { ProgressSegments } from '../components/quiz/ProgressSegments'
+import { QuestionCard } from '../components/quiz/QuestionCard'
 import { QUICK_TIME_CHOICE_QUESTIONS } from '../data/content'
 import { sample } from '../lib/random'
 import { playSound, vibrate } from '../lib/sound'
@@ -13,6 +18,7 @@ import type { GameResultSummary, Question } from '../types'
 const TOTAL = 10
 const SECONDS = 15
 const FEEDBACK_MS = 700
+const URGENT_SECONDS = 5
 
 export function QuickTimeChoicePage() {
   const { account, markIntroSeen, recordQuiz } = useApp()
@@ -33,6 +39,7 @@ export function QuickTimeChoicePage() {
 
   const current = questions[index]
   const isLast = index === questions.length - 1
+  const urgent = timeLeft <= URGENT_SECONDS && phase === 'question'
 
   useEffect(() => {
     if (!account || showIntro || summary || phase !== 'question') return
@@ -140,57 +147,84 @@ export function QuickTimeChoicePage() {
     )
   }
 
+  const timer = (
+    <div className={`quiz-timer${urgent ? ' is-urgent' : ''}`}>
+      <div className="quiz-timer__head">
+        <span className="quiz-timer__label">
+          <ClockIcon size={16} /> {urgent ? 'Hurry!' : 'Time left'}
+        </span>
+        <span className="quiz-timer__value" aria-hidden="true">
+          {timeLeft}
+          <small>s</small>
+        </span>
+      </div>
+      <div
+        className="progress-track progress-track--thin"
+        role="progressbar"
+        aria-label="Time left"
+        aria-valuemin={0}
+        aria-valuemax={SECONDS}
+        aria-valuenow={timeLeft}
+        aria-valuetext={`${timeLeft} seconds left`}
+      >
+        <span className="progress-track__fill" style={{ width: `${(timeLeft / SECONDS) * 100}%` }} />
+      </div>
+    </div>
+  )
+
   return (
     <GameTransition>
       <div className="game-page">
-        <div className="game-topline">
-          <span className="game-progress">
-            Question {index + 1} of {questions.length}
-          </span>
-          <button
-            type="button"
-            className="icon-button icon-button--small"
-            onClick={() => setShowIntro(true)}
-            aria-label="Show game rules"
-          >
-            <InfoIcon size={22} />
-          </button>
-        </div>
+        <h1 className="visually-hidden">Quick Time Choice</h1>
+        <GameTopline
+          current={index + 1}
+          total={questions.length}
+          onExit={() => navigate('/play')}
+          onShowRules={() => setShowIntro(true)}
+        />
+        <ProgressSegments current={index + 1} total={questions.length} />
 
-        <section className="question-card question-card--green" aria-live="polite">
-          <p>{current.prompt}</p>
-        </section>
-
-        <p className={`qtc-timer ${timeLeft <= 5 ? 'is-urgent' : ''}`} aria-live="off">
-          {timeLeft}
-          <span>s</span>
-        </p>
+        <QuestionCard label="Quick Time Choice" tone="blue" timer={timer}>
+          {current.prompt}
+        </QuestionCard>
 
         <div className="option-list option-list--compact">
           {current.options.map((option, optionIndex) => {
             const isCorrect = optionIndex === current.correctIndex
             const isChosen = selected === optionIndex
-            const classes = ['option']
-            if (phase === 'feedback' && isCorrect) classes.push('is-correct')
-            if (phase === 'feedback' && isChosen && !isCorrect) classes.push('is-wrong')
+            const state =
+              phase !== 'feedback' || selected === null
+                ? 'default'
+                : isCorrect
+                  ? 'correct'
+                  : isChosen
+                    ? 'wrong'
+                    : 'default'
             return (
-              <button
+              <OptionButton
                 key={option}
-                type="button"
-                className={classes.join(' ')}
-                onClick={() => resolve(optionIndex)}
+                index={optionIndex}
+                label={option}
+                state={state}
+                selected={isChosen}
                 disabled={phase === 'feedback'}
-              >
-                {option}
-              </button>
+                onClick={() => resolve(optionIndex)}
+              />
             )
           })}
         </div>
 
-        {phase === 'feedback' && selected === null && (
-          <p className="feedback__title feedback__title--timeout" role="status">
-            Time&apos;s up
-          </p>
+        {phase === 'feedback' && (
+          <FeedbackPanel
+            tone={selected === null ? 'timeout' : selected === current.correctIndex ? 'correct' : 'wrong'}
+            title={
+              selected === null
+                ? "Time's up"
+                : selected === current.correctIndex
+                  ? 'Correct!'
+                  : 'Not quite.'
+            }
+          />
         )}
 
         {showIntro && <GameIntro game="quickTimeChoice" onDismiss={dismissIntro} />}

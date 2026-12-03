@@ -70,15 +70,15 @@ export function GameIntro({ game, onDismiss }: GameIntroProps) {
         <span className="game-intro__icon" aria-hidden="true">
           <RuleIcon game={game} />
         </span>
-        <h1 id="intro-title" className="game-intro__title">
+        <h2 id="intro-title" className="game-intro__title">
           {rules.title}
-        </h1>
+        </h2>
         <ul className="game-intro__list">
           {rules.bullets.map((bullet) => (
             <li key={bullet}>{bullet}</li>
           ))}
         </ul>
-        <button type="button" className="btn btn--gold btn--block" onClick={onDismiss}>
+        <button type="button" className="btn btn--primary btn--block" onClick={onDismiss}>
           Got it
         </button>
         <p className="game-intro__note">

@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#8938d5" />
+    <meta name="theme-color" content="#f5f3fa" />
+    <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
       content="CoinQuest is a gamified financial learning app for young South Africans. Play, learn and level up your money skills."
@@ -11,6 +12,35 @@
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>CoinQuest</title>
+    <script>
+      // Pre-paint appearance bootstrap. Keep the key and defaults in sync with
+      // src/lib/storage.ts (PREFS_KEY / DEFAULT_PREFS) so the first paint never
+      // shows the wrong canvas.
+      ;(function () {
+        var root = document.documentElement
+        try {
+          var raw = localStorage.getItem('coinquest:v1:prefs')
+          var prefs = raw ? JSON.parse(raw) : null
+          var theme =
+            prefs && (prefs.theme === 'light' || prefs.theme === 'dark' || prefs.theme === 'system')
+              ? prefs.theme
+              : 'system'
+          var reduceMotion = !!(prefs && prefs.reduceMotion === true)
+          var dark =
+            theme === 'dark' ||
+            (theme === 'system' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches)
+          root.dataset.theme = theme
+          root.dataset.motion = reduceMotion ? 'reduce' : 'default'
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', dark ? '#0f0c16' : '#f5f3fa')
+        } catch (error) {
+          root.dataset.theme = 'system'
+          root.dataset.motion = 'default'
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
