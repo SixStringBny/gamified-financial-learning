@@ -1,6 +1,6 @@
 # CoinQuest UI Refresh — Implementation Plan
 
-- **Status:** P0–P5 done (2026-12-03); P6 ready to start
+- **Status:** P0–P6 done (2026-12-03); P7 in progress (release validation complete; PR and deployment pending)
 - **Branch:** `feature/ui-changes`
 - **Created:** 2026-12-03
 - **Target release:** 0.2.0
@@ -139,8 +139,8 @@ Requirement IDs are derived from the original request and the confirmed answers,
 | P3 | [Quiz experiences](04-quiz-experiences.md) | P1, P2 | P6 | Done | Both quiz games complete and persist XP |
 | P4 | [Budget experience](05-budget-experience.md) | P1, P2 | P6 | Done | Map and level flow complete, unlock persists |
 | P5 | [Settings and appearance](06-settings-and-appearance.md) | P1, P2 | P6 | Done | Theme and motion controls persist; settings intact |
-| P6 | [Motion and accessibility](07-motion-and-accessibility.md) | P2, P3, P4, P5 | P7 | Ready | Motion, contrast, keyboard and reflow audits pass |
-| P7 | [Validation, docs and release](08-validation-docs-release.md) | P6 | — | Blocked | CI, docs, release and deployment verified |
+| P6 | [Motion and accessibility](07-motion-and-accessibility.md) | P2, P3, P4, P5 | P7 | Done | Motion, contrast, keyboard and reflow audits pass |
+| P7 | [Validation, docs and release](08-validation-docs-release.md) | P6 | — | In progress | CI, docs, release and deployment verified |
 
 ```mermaid
 flowchart LR
@@ -159,7 +159,7 @@ flowchart LR
 
 **Parallel after P2:** P3, P4 and P5 touch mostly disjoint files and may run concurrently, subject to the file-ownership rules below. P6 starts only when all three are merged.
 
-**Status note:** P4 and P5 are complete. P6 is Ready and starts with the motion inventory and independent audits.
+**Status note:** P6 is complete. P7 local validation and documentation are complete; the PR, CI, merge, deployment and live smoke are the remaining release steps.
 
 **Status values:** Planned (not started) · Ready (preconditions met, can start) · In progress · Blocked (dependency or decision outstanding) · Done (exit gate signed off).
 
@@ -218,9 +218,9 @@ A phase is done only when all of the following are true:
 
 Global completion additionally requires:
 
-- [ ] R1–R11 are all satisfied and the traceability matrix has no gaps.
-- [ ] WCAG 2.2 AA checks are recorded for both themes.
-- [ ] Existing `localStorage` data from 0.1.0 loads without migration.
+- [x] R1–R11 are all satisfied and the traceability matrix has no gaps.
+- [x] WCAG 2.2 AA checks are recorded for both themes.
+- [x] Existing `localStorage` data from 0.1.0 loads without migration.
 - [ ] All quality gates in [P7](08-validation-docs-release.md#exit-gate) pass.
 - [ ] The deployed 0.2.0 build is smoke-tested at the live URL.
 
