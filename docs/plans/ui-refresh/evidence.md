@@ -1,0 +1,184 @@
+# UI Refresh — Execution Evidence Ledger
+
+[Main plan](README.md) · [Phase 0](01-baseline-and-guardrails.md) · [Phase 1](02-design-foundation.md) · [Phase 2](03-shell-auth-home-play.md) · [Phase 3](04-quiz-experiences.md) · [Phase 4](05-budget-experience.md) · [Phase 5](06-settings-and-appearance.md) · [Phase 6](07-motion-and-accessibility.md) · [Phase 7](08-validation-docs-release.md)
+
+This ledger is the canonical record of execution evidence for the UI refresh. It is append-only. The plan documents describe intent; this file describes what was actually observed.
+
+## Rules
+
+1. Never renumber an existing entry. Add new entries with the next number in the phase range.
+2. Every acceptance criterion in a phase document must point at one or more entries here.
+3. Each entry records the command, artifact or link, the commit SHA under test, the person or agent who captured it, the date, and the result.
+4. A result of **Pass** requires the artifact or command summary to be present. "Looks fine" is not evidence.
+5. Raw Playwright traces and reports stay in the gitignored `test-results/` and `playwright-report/` directories. Link to the path and the CI run; do not commit them.
+6. Do not paste secrets, password hashes, complete `localStorage` dumps containing hashes, or personal data.
+7. A **Waived** entry needs a reason and an approver. A criterion with no entry is **Pending**, not met.
+8. The integrator writes to this file. Sub-agents report candidate rows; they do not edit it concurrently.
+
+### Status values
+
+| Status | Meaning |
+|---|---|
+| Pending | Not captured yet. |
+| Captured | Evidence recorded; awaiting gate review. |
+| Pass | Reviewed and accepted at the phase gate. |
+| Fail | Reviewed, did not meet the criterion. |
+| Waived | Accepted despite not meeting the criterion, with reason and approver. |
+
+### Evidence types
+
+- **Commit** — SHA and message.
+- **Command** — exact command, exit code, summary (counts, pass/fail), commit SHA.
+- **Screenshot** — path, viewport, theme, commit SHA.
+- **Audit** — method, tool/version, measured values, checklist result.
+- **CI** — workflow run URL, job names, commit SHA.
+- **Deploy** — live URL, deployment time, smoke list.
+
+### Capture templates
+
+Command:
+
+```text
+Command: npm run test:run
+Commit: <sha>
+Exit: 0
+Summary: 29 tests passed, 0 failed (record the actual count at capture time)
+Artifact: <path or CI link>
+```
+
+Screenshot:
+
+```text
+Path: screenshots/03-home.png
+Commit: <sha>
+Viewport: 390x844, deviceScaleFactor 2
+Theme/motion: light / default
+Reviewer: <name or agent>
+```
+
+Audit:
+
+```text
+Method: Chrome DevTools contrast picker (or equivalent), WCAG 2.2 AA
+Scope: Home, auth, quizzes, budget, settings, sheets
+Measured: body 6.4:1, secondary 5.1:1, large 8.2:1 (record actual values)
+Result: Pass / Fail with exceptions listed
+```
+
+---
+
+<a id="p0"></a>
+## P0 — Baseline and guardrails
+
+| ID | Criterion | Type | Artifact / command / link | Captured by | Date | Result | Status |
+|---|---|---|---|---|---|---|---|
+| EV-P0-01 | AC-P0-1 | Command | `git rev-parse HEAD`, `node --version`, `npm --version`, branch, clean-tree check | Integrator | — | — | Pending |
+| EV-P0-02 | AC-P0-1 | Command | `npm ci`, `npm run test:run`, `npm run build`, `npm run test:e2e` with counts and exit codes | Integrator | — | — | Pending |
+| EV-P0-03 | AC-P0-3 | Audit | UI inventory table completed in Phase 0 document | Integrator | — | — | Pending |
+| EV-P0-04 | AC-P0-4 | Audit | Font licence and package check; installed font versions | Integrator | — | — | Pending |
+| EV-P0-05 | AC-P0-2 | Screenshot | Baseline screenshot set at P0 commit; `dist` font/asset size list; Lighthouse baseline scores | Integrator | — | — | Pending |
+| EV-P0-06 | AC-P0-5 | Audit | Guardrails recorded and frozen-file confirmation | Integrator | — | — | Pending |
+| EV-P0-07 | AC-P0-6 | Audit | Evidence ledger checked; P0 rows captured with commands and dates | Integrator | — | — | Pending |
+| EV-P0-GATE | Phase 0 gate | Gate | All P0 rows reviewed; gate signed off | Integrator | — | — | Pending |
+
+<a id="p1"></a>
+## P1 — Design foundation
+
+| ID | Criterion | Type | Artifact / command / link | Captured by | Date | Result | Status |
+|---|---|---|---|---|---|---|---|
+| EV-P1-01 | AC-P1-1 | Command | Font packages installed/removed; `rg` for Baloo/Caveat; `npm run build` | Integrator | — | — | Pending |
+| EV-P1-02 | AC-P1-2, AC-P1-6 | Audit | Token tables in `global.css`; light/dark attribute switch; reduced-motion switch | Integrator | — | — | Pending |
+| EV-P1-03 | AC-P1-3 | Command | Legacy prefs load test; first-run default is System; hard-reload no-flash check; `theme-color` check | Integrator | — | — | Pending |
+| EV-P1-04 | AC-P1-4 | Audit | Primitive inventory with focus, disabled and 44px checks | Integrator | — | — | Pending |
+| EV-P1-05 | AC-P1-5 | Audit | Tab bar/rail navigation, `aria-current`, skip link, route smoke | Integrator | — | — | Pending |
+| EV-P1-06 | AC-P1-7 | Command | `npm run test:run`, `npm run build` with counts and exit codes | Integrator | — | — | Pending |
+| EV-P1-07 | AC-P1-8 | Screenshot | Shell light/dark at 390×844 and 1280×800 | Integrator | — | — | Pending |
+| EV-P1-GATE | Phase 1 gate | Gate | All P1 rows reviewed; assumption A1/A3 decision recorded; gate signed off | Integrator | — | — | Pending |
+
+<a id="p2"></a>
+## P2 — Shell, auth, Home and Play
+
+| ID | Criterion | Type | Artifact / command / link | Captured by | Date | Result | Status |
+|---|---|---|---|---|---|---|---|
+| EV-P2-01 | AC-P2-1 | Screenshot | Login and signup, mobile and desktop, light and dark; error and loading states | Integrator | — | — | Pending |
+| EV-P2-02 | AC-P2-2, AC-P2-3 | Screenshot | Home demo and empty account; recommendation verified against expected game/level | Integrator | — | — | Pending |
+| EV-P2-03 | AC-P2-4 | Command | `npm run test:run -- src/lib/streak.test.ts` plus five rendered streak states | Integrator | — | — | Pending |
+| EV-P2-04 | AC-P2-5 | Screenshot | `/play` hub at 390 and 1280; navigation to all three games | Integrator | — | — | Pending |
+| EV-P2-05 | AC-P2-6, AC-P2-7 | Audit | Profile popover/sheet, focus restore, Escape, toast live region, drawer removed | Integrator | — | — | Pending |
+| EV-P2-06 | AC-P2-8 | Audit | 320/390/768/1280 light/dark, no horizontal scroll, 44px targets | Integrator | — | — | Pending |
+| EV-P2-07 | AC-P2-9 | CI | `npm run test:e2e` run link or local summary | Integrator | — | — | Pending |
+| EV-P2-GATE | Phase 2 gate | Gate | All P2 rows reviewed; gate signed off | Integrator | — | — | Pending |
+
+<a id="p3"></a>
+## P3 — Quiz experiences
+
+| ID | Criterion | Type | Artifact / command / link | Captured by | Date | Result | Status |
+|---|---|---|---|---|---|---|---|
+| EV-P3-01 | AC-P3-1, AC-P3-3 | Audit | Shared quiz primitive inventory; confirmation that content, timing and rules are unchanged | Integrator | — | — | Pending |
+| EV-P3-02 | AC-P3-2, AC-P3-3, AC-P3-4, AC-P3-5 | Screenshot | Question, correct, wrong, timeout/urgent, explanation and result states | Integrator | — | — | Pending |
+| EV-P3-03 | AC-P3-6, AC-P3-8 | Command | `npm run test:e2e` for both games; XP persistence read from `localStorage` | Integrator | — | — | Pending |
+| EV-P3-04 | AC-P3-7, AC-P3-8 | Command | `npm run test:run`, `npm run screenshots`; viewport and reduced-motion screenshots | Integrator | — | — | Pending |
+| EV-P3-GATE | Phase 3 gate | Gate | All P3 rows reviewed; gate signed off | Integrator | — | — | Pending |
+
+<a id="p4"></a>
+## P4 — Budget experience
+
+| ID | Criterion | Type | Artifact / command / link | Captured by | Date | Result | Status |
+|---|---|---|---|---|---|---|---|
+| EV-P4-01 | AC-P4-1 | Screenshot | Budget map with cleared/current/locked labels at 390 and 1280 | Integrator | — | — | Pending |
+| EV-P4-02 | AC-P4-2, AC-P4-3, AC-P4-5 | Screenshot | Level 13 default, zero remaining, constrained Save, sticky CTA at 320 | Integrator | — | — | Pending |
+| EV-P4-03 | AC-P4-4, AC-P4-6, AC-P4-8 | Command | `npm run test:e2e` budget flow; unlock persists; existing unit tests pass; parity diff | Integrator | — | — | Pending |
+| EV-P4-04 | AC-P4-7 | Screenshot | Light/dark and 320/390/1280 screenshots; contrast spot checks | Integrator | — | — | Pending |
+| EV-P4-GATE | Phase 4 gate | Gate | All P4 rows reviewed; gate signed off | Integrator | — | — | Pending |
+
+<a id="p5"></a>
+## P5 — Settings and appearance
+
+| ID | Criterion | Type | Artifact / command / link | Captured by | Date | Result | Status |
+|---|---|---|---|---|---|---|---|
+| EV-P5-01 | AC-P5-1, AC-P5-4 | Screenshot | Settings sections, controls and switch semantics at 390 and 1280 | Integrator | — | — | Pending |
+| EV-P5-02 | AC-P5-2 | Audit | First-run defaults to System; theme persists across reload and account switch; system-follow check; `theme-color` values | Integrator | — | — | Pending |
+| EV-P5-03 | AC-P5-3 | Audit | Reduce motion persists and suppresses motion with OS preference both on and off | Integrator | — | — | Pending |
+| EV-P5-04 | AC-P5-5, AC-P5-7 | Command | Legacy `{sound:true}` prefs test, new default test, and e2e theme/motion persistence test | Integrator | — | — | Pending |
+| EV-P5-05 | AC-P5-6 | Screenshot | Settings light/dark at 320/390/1280 | Integrator | — | — | Pending |
+| EV-P5-06 | AC-P5-8 | Audit | Changelog entry and user/admin guide draft diff | Integrator | — | — | Pending |
+| EV-P5-GATE | Phase 5 gate | Gate | All P5 rows reviewed; assumption A2 recorded; gate signed off | Integrator | — | — | Pending |
+
+<a id="p6"></a>
+## P6 — Motion and accessibility
+
+| ID | Criterion | Type | Artifact / command / link | Captured by | Date | Result | Status |
+|---|---|---|---|---|---|---|---|
+| EV-P6-01 | AC-P6-1, AC-P6-2, AC-P6-3 | Audit | Motion inventory with token, duration, trigger and reduced-motion outcome for each animation | Independent auditor | — | — | Pending |
+| EV-P6-02 | AC-P6-4 | Audit | Contrast measurements per screen and theme; tool and version recorded | Independent auditor | — | — | Pending |
+| EV-P6-03 | AC-P6-5, AC-P6-6, AC-P6-7 | Audit | Keyboard path, 320px reflow, 200% zoom, target size, non-colour state checks | Independent auditor | — | — | Pending |
+| EV-P6-04 | AC-P6-8 | Audit | P0 versus P6 Lighthouse scores and notes on any regression | Integrator | — | — | Pending |
+| EV-P6-05 | AC-P6-9 | Audit | Findings log; each item fixed, deferred or waived with reason and approver | Integrator | — | — | Pending |
+| EV-P6-GATE | Phase 6 gate | Gate | Audit rows reviewed; all findings closed or waived; gate signed off | Integrator | — | — | Pending |
+
+<a id="p7"></a>
+## P7 — Validation, docs and release
+
+| ID | Criterion | Type | Artifact / command / link | Captured by | Date | Result | Status |
+|---|---|---|---|---|---|---|---|
+| EV-P7-01 | AC-P7-1 | Command | `npm ci`, `npm run test:run`, `npm run build`, `npm run test:e2e` with counts | Release owner | — | — | Pending |
+| EV-P7-02 | AC-P7-2 | CI | PR workflow run URL and job names | Release owner | — | — | Pending |
+| EV-P7-03 | AC-P7-3 | Audit | Cross-browser smoke results for Android Chrome, iOS Safari, Firefox and Edge | Release owner | — | — | Pending |
+| EV-P7-04 | AC-P7-4 | Screenshot | Regenerated `screenshots/` and `docs/showcase/` assets; config diff | Release owner | — | — | Pending |
+| EV-P7-05 | AC-P7-5, AC-P7-6 | Command | Docs link check; `rg` for Baloo/Caveat and hardcoded palette; version consistency check | Release owner | — | — | Pending |
+| EV-P7-06 | AC-P7-7 | Deploy | Merge SHA, deploy workflow run, live URL, timestamp | Release owner | — | — | Pending |
+| EV-P7-07 | AC-P7-7 | Audit | Live smoke: demo login, one quiz, theme toggle, offline reload, update banner | Release owner | — | — | Pending |
+| EV-P7-08 | AC-P7-8 | Audit | Rollback command, last known-good SHA, data-compatibility statement | Release owner | — | — | Pending |
+| EV-P7-09 | AC-P7-9 | Audit | Traceability matrix re-check; every AC has evidence or waiver | Integrator | — | — | Pending |
+| EV-P7-GATE | Phase 7 gate | Gate | Release sign-off and post-deploy verification recorded | Integrator | — | — | Pending |
+
+---
+
+## Cross-phase checks
+
+| ID | Check | Artifact / command / link | Captured by | Date | Result | Status |
+|---|---|---|---|---|---|---|
+| EV-X-01 | No runtime network requests after first load and while offline | DevTools network log summary | Integrator | — | — | Pending |
+| EV-X-02 | Existing 0.1.0 data, session and prefs load without migration | Manual restore of stored JSON plus unit test | Integrator | — | — | Pending |
+| EV-X-03 | No changes to `src/data/content.ts` or progression rules | `git diff main...HEAD -- src/data/content.ts src/lib/progress.ts` | Integrator | — | — | Pending |
+| EV-X-04 | Documentation updates satisfy `AGENTS.md` | Diff summary and link check | Docs owner | — | — | Pending |
