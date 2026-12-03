@@ -1,6 +1,6 @@
 # CoinQuest UI Refresh — Implementation Plan
 
-- **Status:** Planned (no phase started)
+- **Status:** P0 done (2026-12-03); P1 ready to start
 - **Branch:** `feature/ui-changes`
 - **Created:** 2026-12-03
 - **Target release:** 0.2.0
@@ -131,16 +131,16 @@ Requirement IDs are derived from the original request and the confirmed answers,
 
 ## 6. Phase map
 
-| Phase | Document | Depends on | Blocks | Exit gate |
-|---|---|---|---|---|
-| P0 | [Baseline and guardrails](01-baseline-and-guardrails.md) | — | P1 | Baseline captured, inventory complete, guards recorded |
-| P1 | [Design foundation](02-design-foundation.md) | P0 | P2, P3, P4, P5 | Tokens, fonts, themes and shell primitives verified |
-| P2 | [Shell, auth, Home and Play](03-shell-auth-home-play.md) | P1 | P3, P4, P5 | Navigation, auth, Home hero, streak, badges and `/play` verified |
-| P3 | [Quiz experiences](04-quiz-experiences.md) | P1, P2 | P6 | Both quiz games complete and persist XP |
-| P4 | [Budget experience](05-budget-experience.md) | P1, P2 | P6 | Map and level flow complete, unlock persists |
-| P5 | [Settings and appearance](06-settings-and-appearance.md) | P1, P2 | P6 | Theme and motion controls persist; settings intact |
-| P6 | [Motion and accessibility](07-motion-and-accessibility.md) | P2, P3, P4, P5 | P7 | Motion, contrast, keyboard and reflow audits pass |
-| P7 | [Validation, docs and release](08-validation-docs-release.md) | P6 | — | CI, docs, release and deployment verified |
+| Phase | Document | Depends on | Blocks | Status | Exit gate |
+|---|---|---|---|---|---|
+| P0 | [Baseline and guardrails](01-baseline-and-guardrails.md) | — | P1 | Done | Baseline captured, inventory complete, guards recorded |
+| P1 | [Design foundation](02-design-foundation.md) | P0 | P2, P3, P4, P5 | Ready | Tokens, fonts, themes and shell primitives verified |
+| P2 | [Shell, auth, Home and Play](03-shell-auth-home-play.md) | P1 | P3, P4, P5 | Blocked | Navigation, auth, Home hero, streak, badges and `/play` verified |
+| P3 | [Quiz experiences](04-quiz-experiences.md) | P1, P2 | P6 | Blocked | Both quiz games complete and persist XP |
+| P4 | [Budget experience](05-budget-experience.md) | P1, P2 | P6 | Blocked | Map and level flow complete, unlock persists |
+| P5 | [Settings and appearance](06-settings-and-appearance.md) | P1, P2 | P6 | Blocked | Theme and motion controls persist; settings intact |
+| P6 | [Motion and accessibility](07-motion-and-accessibility.md) | P2, P3, P4, P5 | P7 | Blocked | Motion, contrast, keyboard and reflow audits pass |
+| P7 | [Validation, docs and release](08-validation-docs-release.md) | P6 | — | Blocked | CI, docs, release and deployment verified |
 
 ```mermaid
 flowchart LR

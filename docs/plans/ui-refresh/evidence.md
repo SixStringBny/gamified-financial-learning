@@ -72,14 +72,14 @@ Result: Pass / Fail with exceptions listed
 
 | ID | Criterion | Type | Artifact / command / link | Captured by | Date | Result | Status |
 |---|---|---|---|---|---|---|---|
-| EV-P0-01 | AC-P0-1 | Command | `git rev-parse HEAD`, `node --version`, `npm --version`, branch, clean-tree check | Integrator | — | — | Pending |
-| EV-P0-02 | AC-P0-1 | Command | `npm ci`, `npm run test:run`, `npm run build`, `npm run test:e2e` with counts and exit codes | Integrator | — | — | Pending |
-| EV-P0-03 | AC-P0-3 | Audit | UI inventory table completed in Phase 0 document | Integrator | — | — | Pending |
-| EV-P0-04 | AC-P0-4 | Audit | Font licence and package check; installed font versions | Integrator | — | — | Pending |
-| EV-P0-05 | AC-P0-2 | Screenshot | Baseline screenshot set at P0 commit; `dist` font/asset size list; Lighthouse baseline scores | Integrator | — | — | Pending |
-| EV-P0-06 | AC-P0-5 | Audit | Guardrails recorded and frozen-file confirmation | Integrator | — | — | Pending |
-| EV-P0-07 | AC-P0-6 | Audit | Evidence ledger checked; P0 rows captured with commands and dates | Integrator | — | — | Pending |
-| EV-P0-GATE | Phase 0 gate | Gate | All P0 rows reviewed; gate signed off | Integrator | — | — | Pending |
+| EV-P0-01 | AC-P0-1 | Command | Branch `feature/ui-changes`; HEAD `1e938fe`; base `ec92f3f`; Node v22.13.0; npm 10.9.2; Windows 11; tree clean (see P0 execution record) | Integrator (OpenCode agent) | 2026-12-03 | Pass | Pass |
+| EV-P0-02 | AC-P0-1 | Command | `npm ci` exit 0 (374 pkgs); `npm run test:run` 4 files / 29 tests pass; `npm run build` exit 0, 70 modules; `npm run test:e2e` 5/5 pass (22.2 s) | Integrator (OpenCode agent) | 2026-12-03 | Pass | Pass |
+| EV-P0-03 | AC-P0-3 | Audit | UI inventory completed in Phase 0 execution record: 13 surfaces, 66 CSS + 2 inline font families, 91 sizes (35 sub-16px), 96 CSS / 15 TSX colour literals, 2 breakpoints | Integrator (OpenCode agent) | 2026-12-03 | Pass | Pass |
+| EV-P0-04 | AC-P0-4 | Audit | `@fontsource-variable/inter` 5.3.0 and `@fontsource-variable/bricolage-grotesque` 5.3.0, both OFL-1.1; latin woff2 47.1 + 40.4 KiB; import paths and axes recorded | Integrator (OpenCode agent) | 2026-12-03 | Pass | Pass |
+| EV-P0-05 | AC-P0-2 | Screenshot | 18 baseline screenshots captured then restored to history; `dist` 21 files / 826.04 KiB; Lighthouse 12.8.2 mobile Home 95/100/100/91 (FCP 2.2 s, LCP 2.4 s, CLS 0, TBT 0 ms) | Integrator (OpenCode agent) | 2026-12-03 | Pass | Pass |
+| EV-P0-06 | AC-P0-5 | Audit | Frozen files, no-schema-change, additive prefs, en-ZA/ZAR, no-network and branch/CSS-owner rules recorded in Phase 0 execution record | Integrator (OpenCode agent) | 2026-12-03 | Pass | Pass |
+| EV-P0-07 | AC-P0-6 | Audit | Ledger checked; EV-P0-01…07 filled with commands, results and 2026-12-03 dates | Integrator (OpenCode agent) | 2026-12-03 | Pass | Pass |
+| EV-P0-GATE | Phase 0 gate | Gate | All P0 rows reviewed; assumptions A4/A6/A7/A8/A10 confirmed; gate signed off 2026-12-03 | Integrator (OpenCode agent) | 2026-12-03 | Signed off | Pass |
 
 <a id="p1"></a>
 ## P1 — Design foundation
