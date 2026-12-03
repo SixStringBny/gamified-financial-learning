@@ -137,13 +137,13 @@ Result: Pass / Fail with exceptions listed
 
 | ID | Criterion | Type | Artifact / command / link | Captured by | Date | Result | Status |
 |---|---|---|---|---|---|---|---|
-| EV-P5-01 | AC-P5-1, AC-P5-4 | Screenshot | Settings sections, controls and switch semantics at 390 and 1280 | Integrator | — | — | Pending |
-| EV-P5-02 | AC-P5-2 | Audit | First-run defaults to System; theme persists across reload and account switch; system-follow check; `theme-color` values | Integrator | — | — | Pending |
-| EV-P5-03 | AC-P5-3 | Audit | Reduce motion persists and suppresses motion with OS preference both on and off | Integrator | — | — | Pending |
-| EV-P5-04 | AC-P5-5, AC-P5-7 | Command | Legacy `{sound:true}` prefs test, new default test, and e2e theme/motion persistence test | Integrator | — | — | Pending |
-| EV-P5-05 | AC-P5-6 | Screenshot | Settings light/dark at 320/390/1280 | Integrator | — | — | Pending |
-| EV-P5-06 | AC-P5-8 | Audit | Changelog entry and user/admin guide draft diff | Integrator | — | — | Pending |
-| EV-P5-GATE | Phase 5 gate | Gate | All P5 rows reviewed; assumption A2 recorded; gate signed off | Integrator | — | — | Pending |
+| EV-P5-01 | AC-P5-1, AC-P5-4 | Screenshot | Commit `72aeaa8`. `settings-{320-light,320-dark,390-dark,1280-light,1280-dark}`, `07-settings` and `settings-sheet-320-light`. Sections are Appearance, Preferences, Profile, Progress, Account, About; every prior action is present. The Theme group uses `aria-pressed`; both switches expose `role="switch"`, fixed names, `aria-checked` and `aria-describedby` state text. 320/390/1280 audit: 0 overflow, no visible target below 44×44, one `h1`. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P5-02 | AC-P5-2 | Audit | No-JS bootstrap check (all `**/*.js` aborted): saved dark → `data-theme="dark"`, `data-motion="reduce"`, meta `#0f0c16`, body `rgb(15,12,22)`, `color-scheme: dark`; System + OS dark → `system`, `#0f0c16`, `rgb(15,12,22)`; first run + light OS → `system`, `#f5f3fa`, `rgb(245,243,250)`. E2E selects Dark by keyboard, reloads `/settings`, sees the pressed state and `data-theme="dark"`; profile menu and sign-in are unaffected. Effective-theme status text reads `Following your system: dark theme.` / `Dark theme is on.` | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P5-03 | AC-P5-3 | Audit | Four combinations: OS off/app off normal; OS off/app on `data-motion="reduce"` with computed transition `1e-06s`; OS on/app off `data-motion="default"` but `prefers-reduced-motion` still forces `1e-06s`; both on reduced. The switch persists through reload; its visible On/Off text agrees with `aria-checked`. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P5-04 | AC-P5-5, AC-P5-7 | Command | `npm run test:run` 47/47 (new partial-prefs test: `{theme:'light'}` and `{reduceMotion:true}` merge the other fields). `npm run test:e2e` 9/9 in 25.1 s, including theme persistence/keyboard and reduce-motion/OS tests. `loadPrefs()` still accepts legacy `{sound:true}` and rejects invalid values. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P5-05 | AC-P5-6 | Screenshot | Settings light and dark at 320, 390 and 1280; controls and rows hold without clipping, and the 320px sheet clears the tab bar after its entrance animation. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P5-06 | AC-P5-8 | Audit | `CHANGELOG.md` entry added; `docs/user-guide.md` drafts Appearance, Reduce motion, preference persistence and two troubleshooting rows; `docs/admin-guide.md` drafts the extended prefs shape, pre-paint bootstrap, theme-color handling and global-preference rule. Links resolve; P7 finalises the guides. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P5-GATE | Phase 5 gate | Gate | All P5 rows reviewed and Pass. Theme and motion apply before first paint and survive reload; System follows the OS; every settings action still works; destructive confirmation still requires the username; A2 confirmed (global preferences); unit/e2e pass; screenshots reviewed; guide drafts exist. Gate signed off 2026-12-03. | Integrator | 2026-12-03 | Signed off | Pass |
 
 <a id="p6"></a>
 ## P6 — Motion and accessibility

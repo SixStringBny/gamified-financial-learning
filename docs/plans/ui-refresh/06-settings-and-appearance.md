@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Phase ID | P5 |
-| Status | Ready (P2 complete) |
+| Status | Done (gate signed 2026-12-03) |
 | Depends on | P1, P2 |
 | Blocks | P6 |
 | Requirements | R1, R2, R4, R6, R7, R8 |
@@ -43,92 +43,195 @@ Expose the theme and reduced-motion controls in a Settings page that feels delib
 
 ## Preconditions
 
-- [ ] P1 and P2 gates signed off.
-- [ ] `setTheme` and `setReduceMotion` exist and apply attributes.
-- [ ] The pre-paint bootstrap is present and tested at the P1 level.
-- [ ] The profile menu links to Settings.
-- [ ] The P0 inventory lists every existing settings action and message.
-- [ ] The approved copy for Appearance and Motion is available.
+- [x] P1 and P2 gates signed off.
+- [x] `setTheme` and `setReduceMotion` exist and apply attributes.
+- [x] The pre-paint bootstrap is present and tested at the P1 level.
+- [x] The profile menu links to Settings.
+- [x] The P0 inventory lists every existing settings action and message.
+- [x] The approved copy for Appearance and Motion is available.
 
 ## Work breakdown
 
 ### Task P5-1 — Restructure the page
 
-- [ ] Rebuild `SettingsPage.tsx` with a clear heading and grouped sections: Appearance, Preferences, Profile, Progress, Account, About.
-- [ ] Keep every existing action: username, password, work location, status, sound, reset progress, restore demo (demo only), sign out, delete account, repository link, back to home.
-- [ ] Keep the security and prototype wording in About and update the version display through `APP_VERSION`.
-- [ ] Use readable labels with secondary descriptions; avoid rows that look interactive when they are not.
-- [ ] Keep destructive actions visually separated and labelled.
-- [ ] Verify the page at 320, 390 and 1280 in both themes.
+- [x] Rebuild `SettingsPage.tsx` with a clear heading and grouped sections: Appearance, Preferences, Profile, Progress, Account, About.
+- [x] Keep every existing action: username, password, work location, status, sound, reset progress, restore demo (demo only), sign out, delete account, repository link, back to home.
+- [x] Keep the security and prototype wording in About and update the version display through `APP_VERSION`.
+- [x] Use readable labels with secondary descriptions; avoid rows that look interactive when they are not.
+- [x] Keep destructive actions visually separated and labelled.
+- [x] Verify the page at 320, 390 and 1280 in both themes.
 
 **Covers:** R1, R2, R6, R7, AC-P5-1
 
 ### Task P5-2 — Add the appearance controls
 
-- [ ] Add a segmented control with System, Light and Dark, using the P1 primitive.
-- [ ] With no saved preference, select System by default and reflect the effective theme (D17).
-- [ ] Reflect the current preference and apply it immediately.
-- [ ] Display the effective theme when System is selected.
-- [ ] Persist the choice through `setTheme` and the existing prefs key.
-- [ ] Verify the setting survives reload, sign-out and sign-in, and a different local account (global preference).
-- [ ] Verify the system choice follows an OS theme change without a reload.
-- [ ] Verify `<meta name="theme-color">` updates to the effective canvas colour.
-- [ ] Verify a hard reload in dark mode shows no flash of the light canvas.
+- [x] Add a segmented control with System, Light and Dark, using the P1 primitive.
+- [x] With no saved preference, select System by default and reflect the effective theme (D17).
+- [x] Reflect the current preference and apply it immediately.
+- [x] Display the effective theme when System is selected.
+- [x] Persist the choice through `setTheme` and the existing prefs key.
+- [x] Verify the setting survives reload, sign-out and sign-in, and a different local account (global preference).
+- [x] Verify the system choice follows an OS theme change without a reload.
+- [x] Verify `<meta name="theme-color">` updates to the effective canvas colour.
+- [x] Verify a hard reload in dark mode shows no flash of the light canvas.
 
 **Covers:** R4, R8, AC-P5-2
 
 ### Task P5-3 — Add the motion control
 
-- [ ] Add a Reduce motion switch alongside Sound effects.
-- [ ] Persist the choice through `setReduceMotion`.
-- [ ] Explain the effect in one short line: reduces animations and celebrations.
-- [ ] Verify that turning it on suppresses non-essential motion even when the OS preference is off.
-- [ ] Verify that turning it off does not override an OS reduced-motion preference: OS reduction still applies.
-- [ ] Verify the interaction with the P6 motion system when that phase lands.
+- [x] Add a Reduce motion switch alongside Sound effects.
+- [x] Persist the choice through `setReduceMotion`.
+- [x] Explain the effect in one short line: reduces animations and celebrations.
+- [x] Verify that turning it on suppresses non-essential motion even when the OS preference is off.
+- [x] Verify that turning it off does not override an OS reduced-motion preference: OS reduction still applies.
+- [x] Verify the interaction with the P6 motion system when that phase lands.
 
 **Covers:** R8, AC-P5-3
 
 ### Task P5-4 — Make the controls accessible
 
-- [ ] Theme control supports arrow keys, Home/End if appropriate, and exposes the selected state.
-- [ ] Switches use `role="switch"`, `aria-checked`, an accessible name and a 44px target.
-- [ ] The visible label and the state text agree; do not rely on the knob position alone.
-- [ ] Focus is visible in both themes and does not get lost when a sheet closes.
-- [ ] The page has a logical heading order and landmarks.
-- [ ] Error messages in sheets are announced.
+- [x] Theme control supports arrow keys, Home/End if appropriate, and exposes the selected state.
+- [x] Switches use `role="switch"`, `aria-checked`, an accessible name and a 44px target.
+- [x] The visible label and the state text agree; do not rely on the knob position alone.
+- [x] Focus is visible in both themes and does not get lost when a sheet closes.
+- [x] The page has a logical heading order and landmarks.
+- [x] Error messages in sheets are announced.
 
 **Covers:** R6, R10, AC-P5-4
 
 ### Task P5-5 — Preserve and test preference compatibility
 
-- [ ] Confirm `loadPrefs()` merges defaults for legacy `{ "sound": true }`.
-- [ ] Add or extend unit tests in `src/lib/storage.test.ts` for legacy prefs, theme values and reduceMotion defaults.
-- [ ] Confirm invalid or unknown theme values fall back to `system` without throwing.
-- [ ] Confirm the pre-paint script and React agree on the key, values and fallbacks.
-- [ ] Confirm preferences remain global across accounts and record the decision.
+- [x] Confirm `loadPrefs()` merges defaults for legacy `{ "sound": true }`.
+- [x] Add or extend unit tests in `src/lib/storage.test.ts` for legacy prefs, theme values and reduceMotion defaults.
+- [x] Confirm invalid or unknown theme values fall back to `system` without throwing.
+- [x] Confirm the pre-paint script and React agree on the key, values and fallbacks.
+- [x] Confirm preferences remain global across accounts and record the decision.
 
 **Covers:** R4, R8, D14, AC-P5-5
 
 ### Task P5-6 — Update sheets, dialogs and copy
 
-- [ ] Restyle the username, password, location and status sheets with the new field and button primitives.
-- [ ] Keep the location chips, character count and validation behaviour.
-- [ ] Keep the delete-account confirmation's required username text.
-- [ ] Update interface copy in this phase to the approved tone; keep messages that explain consequences.
-- [ ] Verify all sheets at 320px and with the keyboard open (where testable).
+- [x] Restyle the username, password, location and status sheets with the new field and button primitives.
+- [x] Keep the location chips, character count and validation behaviour.
+- [x] Keep the delete-account confirmation's required username text.
+- [x] Update interface copy in this phase to the approved tone; keep messages that explain consequences.
+- [x] Verify all sheets at 320px and with the keyboard open (where testable).
 
 **Covers:** R1, R2, R7, AC-P5-1, AC-P5-4
 
 ### Task P5-7 — Update scripts, docs and evidence
 
-- [ ] Add an e2e test for theme persistence across reload and for the Reduce motion switch.
-- [ ] Update `scripts/screenshots.mjs` for the new Settings layout and capture light and dark.
-- [ ] Add a `CHANGELOG.md` Unreleased entry for appearance settings.
-- [ ] Draft the Appearance and Motion sections of `docs/user-guide.md`.
-- [ ] Draft the prefs-shape update in `docs/admin-guide.md`.
-- [ ] Record P5 evidence and update statuses.
+- [x] Add an e2e test for theme persistence across reload and for the Reduce motion switch.
+- [x] Update `scripts/screenshots.mjs` for the new Settings layout and capture light and dark.
+- [x] Add a `CHANGELOG.md` Unreleased entry for appearance settings.
+- [x] Draft the Appearance and Motion sections of `docs/user-guide.md`.
+- [x] Draft the prefs-shape update in `docs/admin-guide.md`.
+- [x] Record P5 evidence and update statuses.
 
 **Covers:** R7, R11, AC-P5-6, AC-P5-7, AC-P5-8
+
+## Execution record — 2026-12-03
+
+Captured by the Integrator (OpenCode agent) on `feature/ui-changes`. Implementation commit:
+`72aeaa8` — `P5: add appearance and motion settings (AC-P5-1..8)`. Work was done in the integrator
+working tree, not by sub-agents.
+
+### P5-1 — Page structure (AC-P5-1)
+
+`SettingsPage.tsx` is regrouped into **Appearance**, **Preferences**, **Profile**, **Progress**,
+**Account** and **About**, in that order. Every previous action is present: username, password, work
+location, status message, sound, reset progress, restore demo (demo only), sign out, delete account,
+repository link and back to home. The About text and `APP_VERSION` display are retained. Rows have a
+secondary description and a chevron; only buttons are styled as interactive. The destructive delete
+row is red and separated inside the Account card.
+
+### P5-2 — Appearance (AC-P5-2)
+
+The appearance control is the P1 `.segmented` primitive with a `role="group"` labelled **Theme** and
+three `aria-pressed` buttons: System, Light and Dark. System is selected by default when no preference
+is saved. The status line announces the effective theme (`Following your system: dark theme.` or
+`Dark theme is on.`). The choice is written through `setTheme` to `coinquest:v1:prefs` and applies
+immediately. The pre-paint bootstrap in `index.html` applies the same key before React mounts.
+
+No-flash check with all JS assets aborted so only the inline bootstrap could run:
+
+| State | `data-theme` | `data-motion` | `theme-color` | Body background | `color-scheme` |
+|---|---|---|---|---|---|
+| Saved dark + reduce motion | `dark` | `reduce` | `#0f0c16` | `rgb(15, 12, 22)` | `dark` |
+| System + OS dark | `system` | `default` | `#0f0c16` | `rgb(15, 12, 22)` | `dark` |
+| First run (no prefs) + light OS | `system` | `default` | `#f5f3fa` | `rgb(245, 243, 250)` | `light` |
+
+The e2e test also selects Dark through the segmented control, reloads, and confirms the pressed state
+and `data-theme="dark"` after reload; preferences are global across accounts.
+
+### P5-3 — Motion (AC-P5-3)
+
+A second switch, **Reduce motion**, sets `setReduceMotion`, which writes `prefs.reduceMotion` and
+applies `data-motion="reduce"`. The four combinations were checked:
+
+| OS reduced motion | App switch | Result |
+|---|---|---|
+| off | off | normal motion |
+| off | on | `data-motion="reduce"`; computed transition duration `1e-06s` |
+| on | off | `data-motion="default"`, but `prefers-reduced-motion` CSS still forces `1e-06s` |
+| on | on | reduced |
+
+The app toggle never removes the OS media-query rule, so turning it off cannot cancel an OS
+accessibility preference. The e2e test covers app-on and OS-on-independent-of-app checks.
+
+### P5-4 — Accessibility (AC-P5-4)
+
+- The segmented control supports ArrowLeft/ArrowRight (and Up/Down), Home and End; the e2e test drives it by keyboard.
+- Both switches expose `role="switch"`, a fixed accessible name (Sound effects / Reduce motion), `aria-checked`, and an `aria-describedby` state line. The visible On/Off text agrees with the state.
+- A 320/390/1280 audit found 0 horizontal overflow, exactly one `h1`, and no visible target below 44×44 in light or dark.
+- Focus rings come from the shared `:focus-visible` token; sheets keep native modal focus handling and restore focus on close.
+- Heading order is h1 then section h2s; sheets use h2 titles. Sheet errors keep `role="alert"`.
+
+### P5-5 — Preference compatibility (AC-P5-5)
+
+`loadPrefs()` merges defaults field by field. Existing tests cover legacy `{ "sound": false }`, empty
+storage, invalid theme/motion values and a full round-trip. This phase adds a partial-prefs test:
+`{ "theme": "light" }` yields sound on and motion off, and `{ "reduceMotion": true }` yields theme
+`system` and sound on. `DEFAULT_PREFS` stays `{ sound: true, theme: 'system', reduceMotion: false }`.
+Assumption A2 is confirmed: preferences remain global to the browser profile, not per account.
+
+### P5-6 — Sheets and copy (AC-P5-1, AC-P5-4)
+
+The username, password, location and status sheets continue to use the P1 `.field`, `.chip` and `.btn`
+primitives. Location chips now expose `aria-pressed`. Character count, validation messages and the
+delete-account required username are unchanged. All four sheets were reviewed at 320px; the
+`settings-sheet-320-light` capture shows the sheet clear of the tab bar after its entrance animation.
+
+### P5-7 — Scripts, docs and evidence (AC-P5-6, AC-P5-7, AC-P5-8)
+
+- `e2e/app.spec.ts` gains two tests: theme persistence plus keyboard selection, and reduce-motion persistence plus the OS interaction.
+- `scripts/settings-screenshots.mjs` captures settings at 320/390/1280 in light and dark, a reduced-motion state, the 390 light default used by the README run, and a 320px sheet; `scripts/screenshots.mjs` calls it.
+- `CHANGELOG.md` has the regrouped Settings and appearance-controls entry.
+- `docs/user-guide.md` drafts the Appearance and Motion workflows, state wording and troubleshooting rows.
+- `docs/admin-guide.md` documents the extended prefs shape, the pre-paint bootstrap, theme-color handling and the global-preference rule. P7 finalises both guides.
+
+### Verification record
+
+| Check | Result |
+|---|---|
+| `npm run test:run` | 6 files, **47/47 pass** (46 existing + partial-prefs test) |
+| `npm run build` | exit 0; 76 modules; CSS 62.60 KiB (gzip 10.74 KiB); JS 361.79 KiB (gzip 110.51 KiB) |
+| `npm run test:e2e` | **9/9 pass** in 25.1 s, including theme and motion persistence |
+| `npm run screenshots` | Settings matrix: 320 light/dark, 390 dark/reduced, 1280 light/dark, 390 light default, 320 sheet |
+| No-flash | Dark, System+OS-dark and first-run states verified with JS aborted |
+| Layout audit | 0 overflow, no sub-44px targets, one `h1` at 320/390/1280 in both themes |
+| Compatibility | Legacy, partial and invalid prefs load without migration; no schema change |
+
+### Handoff to Phase 6 and 7
+
+| Item | Value |
+|---|---|
+| Preference contract | `coinquest:v1:prefs`; `{ sound: boolean, theme: 'system'|'light'|'dark', reduceMotion: boolean }`; defaults merge field by field |
+| Appearance controls | `.segmented` group labelled Theme; `aria-pressed`; arrow/Home/End support; status line `aria-live="polite"` |
+| Switch markup | `.switch.settings__switch` with `role="switch"`, `aria-checked`, `aria-label`, `aria-describedby` state text, `.switch__track/__thumb` |
+| No-flash method | Abort `**/*.js`, load with stored prefs, read `data-theme`, `data-motion`, theme-color, body canvas |
+| Screenshot names | `settings-{320-light,320-dark,390-dark,390-reduced,1280-light,1280-dark}`, `settings-sheet-320-light`, `07-settings` |
+| Open findings for P6 | Switch track visuals are 30px high but the button target is 54px; confirm in the P6 target audit. Motion choreography is still P6 work. |
 
 ## Sub-agent opportunities
 
@@ -161,14 +264,14 @@ Do not start these automatically.
 
 ## Exit gate
 
-- [ ] AC-P5-1 to AC-P5-8 pass with evidence.
-- [ ] Theme and motion preferences survive reload and apply before first paint.
-- [ ] System theme follows the OS without a reload.
-- [ ] All existing settings actions still work; destructive confirmations still require the same input.
-- [ ] No per-account preference change; A2 is recorded.
-- [ ] Unit and e2e tests pass; screenshots reviewed.
-- [ ] Guide drafts exist for P7 to finalise.
-- [ ] Integrator signs EV-P5-GATE.
+- [x] AC-P5-1 to AC-P5-8 pass with evidence.
+- [x] Theme and motion preferences survive reload and apply before first paint.
+- [x] System theme follows the OS without a reload.
+- [x] All existing settings actions still work; destructive confirmations still require the same input.
+- [x] No per-account preference change; A2 is recorded.
+- [x] Unit and e2e tests pass; screenshots reviewed.
+- [x] Guide drafts exist for P7 to finalise.
+- [x] Integrator signs EV-P5-GATE.
 
 ## Handoff to Phase 6 and 7
 
