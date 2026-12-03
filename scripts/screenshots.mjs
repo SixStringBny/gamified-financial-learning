@@ -2,6 +2,7 @@ import { chromium } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 import { captureBudgetStates } from './budget-screenshots.mjs'
 import { captureQuizStates } from './quiz-screenshots.mjs'
+import { captureSettingsStates } from './settings-screenshots.mjs'
 
 const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:4173'
 const OUT = 'screenshots'
@@ -259,6 +260,7 @@ async function main() {
 
   await captureQuizStates(browser, { base: BASE, out: OUT })
   await captureBudgetStates(browser, { base: BASE, out: OUT })
+  await captureSettingsStates(browser, { base: BASE, out: OUT })
 
   await browser.close()
 }

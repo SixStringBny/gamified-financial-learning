@@ -55,6 +55,67 @@ test('desktop profile menu opens as an anchored popover', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
 })
 
+test('theme choice persists across reload and supports arrow keys', async ({ page }) => {
+  await loginDemo(page)
+  await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Settings' }).click()
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
+
+  const themeGroup = page.getByRole('group', { name: 'Theme' })
+  await expect(themeGroup.getByRole('button', { name: 'System' })).toHaveAttribute('aria-pressed', 'true')
+
+  await themeGroup.getByRole('button', { name: 'System' }).focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(themeGroup.getByRole('button', { name: 'Light' })).toHaveAttribute('aria-pressed', 'true')
+  await page.keyboard.press('End')
+  await expect(themeGroup.getByRole('button', { name: 'Dark' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByText('Dark theme is on.')).toBeVisible()
+
+  const stored = await page.evaluate(() => {
+    const prefs = JSON.parse(localStorage.getItem('coinquest:v1:prefs') ?? '{}')
+    return prefs.theme as string
+  })
+  expect(stored).toBe('dark')
+
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible({ timeout: 10_000 })
+  await expect(themeGroup.getByRole('button', { name: 'Dark' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByText('Dark theme is on.')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark')
+})
+
+test('reduce motion switch persists and does not override the OS preference', async ({ page }) => {
+  await loginDemo(page)
+  await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Settings' }).click()
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
+
+  const motionSwitch = page.getByRole('switch', { name: /Reduce motion/ })
+  await expect(motionSwitch).toHaveAttribute('aria-checked', 'false')
+
+  await motionSwitch.click()
+  await expect(motionSwitch).toHaveAttribute('aria-checked', 'true')
+  expect(await page.evaluate(() => document.documentElement.dataset.motion)).toBe('reduce')
+  expect(
+    await page.evaluate(() => getComputedStyle(document.querySelector('.settings__section')!).transitionDuration)
+  ).toBe('1e-06s')
+
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByRole('switch', { name: /Reduce motion/ })).toHaveAttribute(
+    'aria-checked',
+    'true'
+  )
+  expect(await page.evaluate(() => document.documentElement.dataset.motion)).toBe('reduce')
+
+  await page.getByRole('switch', { name: /Reduce motion/ }).click()
+  expect(await page.evaluate(() => document.documentElement.dataset.motion)).toBe('default')
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  expect(await page.evaluate(() => document.documentElement.dataset.motion)).toBe('default')
+  expect(
+    await page.evaluate(() => getComputedStyle(document.querySelector('.settings__section')!).transitionDuration)
+  ).toBe('1e-06s')
+})
+
 test('primary navigation reaches every destination', async ({ page }) => {
   await loginDemo(page)
   const nav = page.getByRole('navigation', { name: 'Primary' })

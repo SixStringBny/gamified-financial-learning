@@ -134,6 +134,8 @@ The profile menu (top-right) provides:
 
 Settings lets you:
 
+- Choose **System**, **Light** or **Dark** under **Appearance**. System follows your operating system; the choice is saved on this device and applies across local accounts.
+- Turn **Reduce motion** on or off. CoinQuest also respects your operating-system reduced-motion setting, and either one is enough to minimise animations.
 - Change your **username** (same 3–20 character rules).
 - **Change password** (current password plus a new one of at least 6 characters).
 - Set or clear your **work location** and **status message**.
@@ -143,6 +145,8 @@ Settings lets you:
 - **Sign out** — keeps your data on the device.
 - **Delete account** — permanently removes the account after you type its username to confirm.
 - Read the app version, the prototype disclaimer, and the repository link.
+
+Appearance and preference changes apply immediately. If **System** is selected while the operating system changes between light and dark, CoinQuest follows the change without a reload.
 
 ## Offline and Reconnect Behavior
 
@@ -164,7 +168,7 @@ Settings lets you:
 
 ## Attachments or Other Data
 
-There are no attachments, uploads, or file imports. The only data you create is your local account profile, progress, and sound preference. The [Privacy and Data Handling](#privacy-and-data-handling) section explains where it lives.
+There are no attachments, uploads, or file imports. The only data you create is your local account profile, progress, and appearance preferences (sound, theme and reduced motion). The [Privacy and Data Handling](#privacy-and-data-handling) section explains where it lives.
 
 ## Accessibility and Mobile Use
 
@@ -176,7 +180,8 @@ CoinQuest targets WCAG 2.1 AA for the controls it ships:
 - `aria-live` regions announce scores, XP, toasts, and status changes.
 - Locked badges use a lock marker, not colour alone.
 - The gold button text is dark for contrast.
-- Reduced-motion preferences make the coin spin, pulses, sheet slides, and transitions instant.
+- Reduced-motion preferences, from the operating system or the **Reduce motion** switch in Settings, make transitions, pulses, sheet slides, and celebrations instant.
+- **System** theme follows the operating system; **Light** and **Dark** are explicit choices.
 - The layout is responsive down to a 320px viewport.
 
 If you use a screen reader, start at the page heading and use the menu button to navigate. Game options are ordinary buttons and can be activated with Enter or Space.
@@ -203,6 +208,8 @@ If you use a screen reader, start at the page heading and use the menu button to
 | **Save R100** shows a budget error | Assign every rand, meet every category minimum, and keep at least R100 in Savings. |
 | Quick Time Choice seems stuck | Wait for the brief feedback delay, or let the 15-second timer expire. The next question loads automatically. |
 | Sound does not play | Check **Settings → Preferences → Sound effects**, and check the device or browser volume. Some browsers require a tap before audio starts. |
+| A theme change did not stick | Set the theme under **Settings → Appearance**; **System** follows the operating system, so it can change on its own. The choice applies to this browser, not to a cloud profile. |
+| Animations still play | Turn on **Settings → Preferences → Reduce motion**. If it is already on, the operating system setting may also need attention; CoinQuest reduces motion when either setting asks for it. |
 | The screen looks cramped | The app is designed for 320px and wider. Rotate to portrait or widen the window; if text is still clipped, report the viewport size. |
 
 ## Getting Help

@@ -17,6 +17,7 @@ All notable changes to CoinQuest are documented here. The format follows [Keep a
 - Refreshed interface copy across sign-in, sign-up, Home, Play and the profile menu; game names and learning content are unchanged.
 - Rebuilt General Knowledge and Quick Time Choice with a shared question layout, answer keycaps, segmented progress, a clearer timer and restyled results. Scoring, timing, sampling and explanations are unchanged.
 - Rebuilt Budget Testing with a responsive level trail, readable income and fixed-bill summaries, a sticky remaining balance and save action, tabular money figures and a clearer result screen. Allocation rules, validation, unlocks and level content are unchanged.
+- Regrouped Settings into Appearance, Preferences, Profile, Progress, Account and About, with System/Light/Dark theme control, a Reduce motion switch and clearer preference descriptions.
 
 ## [0.1.0] - 2026-12-02
 

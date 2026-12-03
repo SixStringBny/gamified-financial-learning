@@ -55,6 +55,13 @@ describe('preferences', () => {
     expect(loadPrefs()).toEqual(DEFAULT_PREFS)
   })
 
+  it('merges each optional preference independently', () => {
+    installStorage({ [PREFS_KEY]: JSON.stringify({ theme: 'light' }) })
+    expect(loadPrefs()).toEqual({ sound: true, theme: 'light', reduceMotion: false })
+    installStorage({ [PREFS_KEY]: JSON.stringify({ reduceMotion: true }) })
+    expect(loadPrefs()).toEqual({ sound: true, theme: 'system', reduceMotion: true })
+  })
+
   it('discards invalid theme and motion values', () => {
     installStorage({
       [PREFS_KEY]: JSON.stringify({ sound: 'yes', theme: 'midnight', reduceMotion: 'no' })

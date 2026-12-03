@@ -1,16 +1,24 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { ChevronRightIcon } from '../components/Icons'
 import { PasswordField } from '../components/PasswordField'
 import { Sheet } from '../components/Sheet'
 import { Toast } from '../components/Toast'
 import { APP_VERSION, REPO_URL } from '../data/content'
-import { useApp } from '../state/AppContext'
 import { playSound } from '../lib/sound'
+import type { ThemePreference } from '../lib/storage'
+import { useApp } from '../state/AppContext'
 
 type ConfirmKind = 'reset' | 'restore' | 'logout' | 'delete' | null
 
 const LOCATIONS = ['Cape Town', 'Johannesburg', 'Durban', 'Pretoria', 'Gqeberha', 'Remote']
+
+const THEMES: { value: ThemePreference; label: string }[] = [
+  { value: 'system', label: 'System' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' }
+]
 
 export function SettingsPage() {
   const {
@@ -23,7 +31,9 @@ export function SettingsPage() {
     restoreDemo,
     deleteCurrentAccount,
     logout,
-    setSound
+    setSound,
+    setTheme,
+    setReduceMotion
   } = useApp()
   const navigate = useNavigate()
   const [usernameOpen, setUsernameOpen] = useState(false)
@@ -32,6 +42,10 @@ export function SettingsPage() {
   const [statusOpen, setStatusOpen] = useState(false)
   const [confirm, setConfirm] = useState<ConfirmKind>(null)
   const [toast, setToast] = useState<string | null>(null)
+  const [systemTheme, setSystemTheme] = useState<'light' | 'dark'>(() =>
+    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  )
+  const themeButtons = useRef<Array<HTMLButtonElement | null>>([])
 
   const [usernameDraft, setUsernameDraft] = useState(account?.username ?? '')
   const [usernameError, setUsernameError] = useState<string | null>(null)
@@ -42,8 +56,17 @@ export function SettingsPage() {
   const [locationDraft, setLocationDraft] = useState(account?.profile.location ?? '')
   const [statusDraft, setStatusDraft] = useState(account?.profile.status ?? '')
 
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const update = () => setSystemTheme(media.matches ? 'dark' : 'light')
+    update()
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+
   if (!account) return null
   const isDemo = account.usernameLower === 'demo'
+  const effectiveTheme = prefs.theme === 'system' ? systemTheme : prefs.theme
 
   async function saveUsername() {
     setUsernameError(null)
@@ -78,6 +101,23 @@ export function SettingsPage() {
     playSound('correct')
   }
 
+  function cycleTheme(index: number, key: string) {
+    const moves: Record<string, number> = {
+      ArrowRight: (index + 1) % THEMES.length,
+      ArrowDown: (index + 1) % THEMES.length,
+      ArrowLeft: (index - 1 + THEMES.length) % THEMES.length,
+      ArrowUp: (index - 1 + THEMES.length) % THEMES.length,
+      Home: 0,
+      End: THEMES.length - 1
+    }
+    const next = moves[key]
+    if (next === undefined) return false
+    setTheme(THEMES[next].value)
+    themeButtons.current[next]?.focus()
+    playSound('tap')
+    return true
+  }
+
   function runConfirm() {
     if (confirm === 'reset') {
       resetCurrentProgress()
@@ -102,7 +142,102 @@ export function SettingsPage() {
 
   return (
     <div className="page settings">
-      <h1 className="page-title">Settings</h1>
+      <header className="settings__head">
+        <p className="settings__eyebrow">Your account</p>
+        <h1 className="page-title">Settings</h1>
+        <p className="settings__lead">
+          Appearance and preferences apply to this device. Profile, progress and account details
+          belong to {account.username}.
+        </p>
+      </header>
+
+      <section className="settings__section" aria-labelledby="appearance-settings">
+        <h2 id="appearance-settings">Appearance</h2>
+        <p className="settings__description">
+          Choose a theme, or follow your operating system. The choice is saved on this device.
+        </p>
+        <div className="segmented settings__segmented" role="group" aria-label="Theme">
+          {THEMES.map((option, index) => (
+            <button
+              key={option.value}
+              ref={(element) => {
+                themeButtons.current[index] = element
+              }}
+              type="button"
+              className="segmented__option"
+              aria-pressed={prefs.theme === option.value}
+              onClick={() => {
+                setTheme(option.value)
+                playSound('tap')
+              }}
+              onKeyDown={(event) => {
+                if (cycleTheme(index, event.key)) event.preventDefault()
+              }}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+        <p className="settings__state" aria-live="polite">
+          {prefs.theme === 'system'
+            ? `Following your system: ${effectiveTheme} theme.`
+            : `${effectiveTheme === 'dark' ? 'Dark' : 'Light'} theme is on.`}
+        </p>
+      </section>
+
+      <section className="settings__section" aria-labelledby="preference-settings">
+        <h2 id="preference-settings">Preferences</h2>
+        <button
+          type="button"
+          className="switch settings__switch"
+          role="switch"
+          aria-checked={prefs.sound}
+          aria-label="Sound effects"
+          aria-describedby="sound-effects-state"
+          onClick={() => {
+            setSound(!prefs.sound)
+            playSound('tap')
+          }}
+        >
+          <span className="settings__switch-copy">
+            <span>Sound effects</span>
+            <small id="sound-effects-state">
+              {prefs.sound ? 'On — taps, answers and celebrations play' : 'Off'}
+            </small>
+          </span>
+          <span className="switch__track" aria-hidden="true">
+            <span className="switch__thumb" />
+          </span>
+        </button>
+        <button
+          type="button"
+          className="switch settings__switch"
+          role="switch"
+          aria-checked={prefs.reduceMotion}
+          aria-label="Reduce motion"
+          aria-describedby="reduce-motion-state"
+          onClick={() => {
+            setReduceMotion(!prefs.reduceMotion)
+            playSound('tap')
+          }}
+        >
+          <span className="settings__switch-copy">
+            <span>Reduce motion</span>
+            <small id="reduce-motion-state">
+              {prefs.reduceMotion
+                ? 'On — animations are minimised'
+                : 'Off — springy transitions are on'}
+            </small>
+          </span>
+          <span className="switch__track" aria-hidden="true">
+            <span className="switch__thumb" />
+          </span>
+        </button>
+        <p className="settings__note">
+          Reduce motion also respects your operating-system setting. Install CoinQuest from your
+          browser menu to use it offline.
+        </p>
+      </section>
 
       <section className="settings__section" aria-labelledby="profile-settings">
         <h2 id="profile-settings">Profile</h2>
@@ -111,11 +246,14 @@ export function SettingsPage() {
             Username
             <small>{account.username}</small>
           </span>
-          <span aria-hidden="true">&rsaquo;</span>
+          <ChevronRightIcon size={18} />
         </button>
         <button type="button" className="settings__row" onClick={() => setPasswordOpen(true)}>
-          <span>Change password</span>
-          <span aria-hidden="true">&rsaquo;</span>
+          <span>
+            Change password
+            <small>At least 6 characters</small>
+          </span>
+          <ChevronRightIcon size={18} />
         </button>
         <button
           type="button"
@@ -129,7 +267,7 @@ export function SettingsPage() {
             Work location
             <small>{account.profile.location || 'Not set'}</small>
           </span>
-          <span aria-hidden="true">&rsaquo;</span>
+          <ChevronRightIcon size={18} />
         </button>
         <button
           type="button"
@@ -143,31 +281,8 @@ export function SettingsPage() {
             Status message
             <small>{account.profile.status || 'Not set'}</small>
           </span>
-          <span aria-hidden="true">&rsaquo;</span>
+          <ChevronRightIcon size={18} />
         </button>
-      </section>
-
-      <section className="settings__section" aria-labelledby="preference-settings">
-        <h2 id="preference-settings">Preferences</h2>
-        <button
-          type="button"
-          className="settings__row"
-          role="switch"
-          aria-checked={prefs.sound}
-          onClick={() => {
-            setSound(!prefs.sound)
-            playSound('tap')
-          }}
-        >
-          <span>
-            Sound effects
-            <small>{prefs.sound ? 'On' : 'Off'}</small>
-          </span>
-          <span className={`toggle ${prefs.sound ? 'is-on' : ''}`} aria-hidden="true">
-            <span />
-          </span>
-        </button>
-        <p className="settings__note">Install CoinQuest from your browser menu to use it offline.</p>
       </section>
 
       <section className="settings__section" aria-labelledby="progress-settings">
@@ -177,6 +292,7 @@ export function SettingsPage() {
             Reset progress
             <small>Clears XP, badges, streak and scores</small>
           </span>
+          <ChevronRightIcon size={18} />
         </button>
         {isDemo && (
           <button type="button" className="settings__row" onClick={() => setConfirm('restore')}>
@@ -184,28 +300,34 @@ export function SettingsPage() {
               Restore demo data
               <small>Returns the demo account to its starting state</small>
             </span>
+            <ChevronRightIcon size={18} />
           </button>
         )}
       </section>
 
-      <section className="settings__section" aria-labelledby="account-settings">
+      <section className="settings__section settings__section--danger" aria-labelledby="account-settings">
         <h2 id="account-settings">Account</h2>
         <button type="button" className="settings__row" onClick={() => setConfirm('logout')}>
-          <span>Sign out</span>
+          <span>
+            Sign out
+            <small>Your progress stays on this device</small>
+          </span>
+          <ChevronRightIcon size={18} />
         </button>
         <button type="button" className="settings__row settings__row--danger" onClick={() => setConfirm('delete')}>
           <span>
             Delete account
             <small>This cannot be undone</small>
           </span>
+          <ChevronRightIcon size={18} />
         </button>
       </section>
 
       <section className="settings__section settings__about" aria-labelledby="about-settings">
         <h2 id="about-settings">About</h2>
         <p>
-          CoinQuest v{APP_VERSION}. An educational prototype, not financial advice. All data stays on this device;
-          local accounts are not secure.
+          CoinQuest v{APP_VERSION}. An educational prototype, not financial advice. All data stays on this
+          device; local accounts are not secure.
         </p>
         <a href={REPO_URL} target="_blank" rel="noreferrer">
           View the project on GitHub
@@ -274,6 +396,7 @@ export function SettingsPage() {
               key={option}
               type="button"
               className={`chip ${locationDraft === option ? 'is-selected' : ''}`}
+              aria-pressed={locationDraft === option}
               onClick={() => setLocationDraft(option)}
             >
               {option}

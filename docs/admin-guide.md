@@ -71,11 +71,20 @@ There are no runtime environment variables and no `.env` file. Configuration is 
 | Precache patterns | `vite.config.ts` (`workbox.globPatterns`) | Files included in the offline cache. | JS, CSS, HTML, SVG, PNG, fonts, webmanifest |
 | Questions, budgets, badges, XP | `src/data/content.ts` | Content bank and progression tuning. | See file |
 | Demo seed | `src/lib/demo.ts` | Starting state for the demo account. | Level 3, 300 XP |
-| Sound preference | `localStorage` key `coinquest:v1:prefs` | Per-browser sound on/off. | `{ "sound": true }` |
+| Sound, theme and motion preference | `localStorage` key `coinquest:v1:prefs` | Per-browser preferences. `theme` is `system`, `light` or `dark`; `reduceMotion` is a boolean. `loadPrefs()` merges missing fields with defaults. | `{ "sound": true, "theme": "system", "reduceMotion": false }` |
 | Account data | `localStorage` key `coinquest:v1:data` | `{ version: 1, accounts: Account[] }`. | Seeded demo account |
 | Session | `localStorage` key `coinquest:v1:session` | Current account id. | None |
 
 Change content or tuning in `src/data/content.ts`, then rebuild. Preserve stable IDs (`gk-*`, `qtc-*`, badge IDs, budget level numbers 11–16) or saved progress will not match. See [ADR-0005](adr/0005-centralized-typed-content.md).
+
+### Theme and motion preferences
+
+- The effective theme is applied before React mounts by the inline bootstrap in `index.html`, which reads `coinquest:v1:prefs` and sets `data-theme` on `<html>`. This prevents a flash of the wrong theme on a hard reload.
+- `data-theme="system"` follows `prefers-color-scheme` through CSS. `data-theme="light"` and `data-theme="dark"` are explicit choices.
+- `AppProvider` keeps `<meta name="theme-color">` in step with the effective canvas colour (`#f5f3fa` light, `#0f0c16` dark), including live OS changes while System is selected.
+- `data-motion="reduce"` and `prefers-reduced-motion: reduce` both suppress non-essential motion; either one is enough and the app toggle does not cancel an OS preference.
+- Preferences are global to the browser profile, not per account. They survive sign-out and sign-in, and the 0.1.0 shape `{ "sound": true }` still loads with defaults.
+- Never remove the legacy fallbacks in `loadPrefs()`; older local data must keep loading without migration.
 
 There is no configuration for a server, database, SMTP, OAuth, or analytics because none exist.
 
@@ -153,6 +162,8 @@ GitHub Pages does not provide a one-click rollback to an older artifact in this 
 | `npm run test:e2e` cannot connect | Preview server missing or on another port. | Let Playwright start it, or run `npm run preview -- --host 127.0.0.1 --port 4173` first. |
 | Browser is slow or tests time out | Chromium not installed. | `npx playwright install --with-deps chromium`. |
 | Learner reports lost progress | Private window, cleared site data, or a different browser profile. | Explain that data is local only; there is no server recovery. |
+| Theme or motion setting reverts | Browser site data was cleared, or the learner used a different browser profile. | Re-select the choice in **Settings → Appearance**; preferences are not synced between browsers. |
+| Wrong theme flashes on reload | `index.html` pre-paint bootstrap is missing or the prefs key changed. | Restore the bootstrap and keep the key `coinquest:v1:prefs`; verify with a hard reload in dark mode. |
 
 ## Security and Privacy Checklist
 
