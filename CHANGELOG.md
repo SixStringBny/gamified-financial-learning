@@ -15,6 +15,7 @@ All notable changes to CoinQuest are documented here. The format follows [Keep a
 - Replaced the decorative Baloo 2 and Caveat type system with self-hosted Inter and Bricolage Grotesque.
 - Replaced the hamburger drawer with a bottom tab bar on mobile and a side rail on desktop.
 - Refreshed interface copy across sign-in, sign-up, Home, Play and the profile menu; game names and learning content are unchanged.
+- Rebuilt General Knowledge and Quick Time Choice with a shared question layout, answer keycaps, segmented progress, a clearer timer and restyled results. Scoring, timing, sampling and explanations are unchanged.
 
 ## [0.1.0] - 2026-12-02
 

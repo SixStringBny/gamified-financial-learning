@@ -1,5 +1,6 @@
 import { chromium } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
+import { captureQuizStates } from './quiz-screenshots.mjs'
 
 const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:4173'
 const OUT = 'screenshots'
@@ -254,6 +255,8 @@ async function main() {
   await loadingPage.screenshot({ path: `${OUT}/26-login-loading.png` })
   console.log('captured 26-login-loading')
   await loadingContext.close()
+
+  await captureQuizStates(browser, { base: BASE, out: OUT })
 
   await browser.close()
 }

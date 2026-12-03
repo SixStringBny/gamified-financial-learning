@@ -1,9 +1,14 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { GameIntro } from '../components/GameIntro'
 import { GameTransition } from '../components/GameTransition'
-import { InfoIcon, SkipIcon } from '../components/Icons'
+import { SkipIcon } from '../components/Icons'
 import { QuizResult } from '../components/QuizResult'
+import { FeedbackPanel } from '../components/quiz/FeedbackPanel'
+import { GameTopline } from '../components/quiz/GameTopline'
+import { OptionButton } from '../components/quiz/OptionButton'
+import { ProgressSegments } from '../components/quiz/ProgressSegments'
+import { QuestionCard } from '../components/quiz/QuestionCard'
 import { GENERAL_KNOWLEDGE_QUESTIONS } from '../data/content'
 import { sample } from '../lib/random'
 import { playSound, vibrate } from '../lib/sound'
@@ -23,10 +28,15 @@ export function GeneralKnowledgePage() {
   const [summary, setSummary] = useState<GameResultSummary | null>(null)
   const [showIntro, setShowIntro] = useState(() => !account?.progress.seenIntros.generalKnowledge)
   const finishedRef = useRef(false)
+  const scoreRef = useRef(0)
+  const feedbackRef = useRef<HTMLDivElement>(null)
 
   const current = questions[index]
   const isLast = index === questions.length - 1
-  const scoreRef = useRef(0)
+
+  useEffect(() => {
+    if (answered) feedbackRef.current?.focus()
+  }, [answered])
 
   if (!account) return null
 
@@ -113,61 +123,52 @@ export function GeneralKnowledgePage() {
   return (
     <GameTransition>
       <div className="game-page">
-        <div className="game-topline">
-          <span className="game-progress">
-            Question {index + 1} of {questions.length}
-          </span>
-          <button
-            type="button"
-            className="icon-button icon-button--small"
-            onClick={() => setShowIntro(true)}
-            aria-label="Show game rules"
-          >
-            <InfoIcon size={22} />
-          </button>
-        </div>
+        <h1 className="visually-hidden">General Knowledge</h1>
+        <GameTopline
+          current={index + 1}
+          total={questions.length}
+          onExit={() => navigate('/play')}
+          onShowRules={() => setShowIntro(true)}
+        />
+        <ProgressSegments current={index + 1} total={questions.length} />
 
-        <section className="question-card question-card--green" aria-live="polite">
-          <p>{current.prompt}</p>
-        </section>
+        <QuestionCard label="General Knowledge" tone="mint">
+          {current.prompt}
+        </QuestionCard>
 
         <div className="option-list">
           {current.options.map((option, optionIndex) => {
             const isCorrect = optionIndex === current.correctIndex
             const isChosen = selected === optionIndex
-            const classes = ['option']
-            if (answered && isCorrect) classes.push('is-correct')
-            if (answered && isChosen && !isCorrect) classes.push('is-wrong')
+            const state = !answered ? 'default' : isCorrect ? 'correct' : isChosen ? 'wrong' : 'default'
             return (
-              <button
+              <OptionButton
                 key={option}
-                type="button"
-                className={classes.join(' ')}
-                onClick={() => choose(optionIndex)}
+                index={optionIndex}
+                label={option}
+                state={state}
+                selected={isChosen}
                 disabled={answered}
-              >
-                {option}
-                {answered && isCorrect && <span className="option__mark">Correct</span>}
-              </button>
+                onClick={() => choose(optionIndex)}
+              />
             )
           })}
         </div>
 
         {answered && (
-          <div className="feedback" aria-live="polite">
-            <p className="feedback__title">
-              {selected === current.correctIndex ? 'Correct!' : 'Not quite.'}
-            </p>
-            <p>{current.explanation}</p>
-            <button type="button" className="btn btn--primary btn--block" onClick={next}>
-              {isLast ? 'See results' : 'Next question'}
-            </button>
-          </div>
+          <FeedbackPanel
+            panelRef={feedbackRef}
+            tone={selected === current.correctIndex ? 'correct' : 'wrong'}
+            title={selected === current.correctIndex ? 'Correct!' : 'Not quite.'}
+            explanation={current.explanation}
+            actionLabel={isLast ? 'See results' : 'Next question'}
+            onAction={next}
+          />
         )}
 
         {!answered && (
-          <button type="button" className="skip-button" onClick={skip} aria-label="Skip question">
-            <SkipIcon size={38} />
+          <button type="button" className="btn btn--ghost btn--small skip-button" onClick={skip}>
+            <SkipIcon size={20} /> Skip question
           </button>
         )}
 
