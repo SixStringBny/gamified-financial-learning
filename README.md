@@ -35,6 +35,8 @@ _A short tour of Home, the quizzes and Budget Testing. See the [full visual show
 
 CoinQuest teaches money skills through short games rather than lessons. Learners answer quiz questions, race a countdown, and balance a monthly budget, earning XP, levels, badges, and a daily streak as they go. Accounts, progress, and settings live entirely in the browser, so the app works offline and sends nothing to a server.
 
+Accounts are created in the browser itself. A new username and password never leave the device: the password is hashed locally with PBKDF2-SHA-256 and only the hash and a per-account salt are stored in `localStorage`. GitHub Pages serves the static app but never receives account data. This is a convenience for a local prototype, not server-side authentication.
+
 The project began as a set of DAT_33501 prototype screens in [`original-reference-material/DAT_33501_Prototype`](original-reference-material/DAT_33501_Prototype) and was implemented as a React PWA. It is an educational prototype, not financial advice, and its local accounts are deliberately not a production security boundary.
 
 ## Features
@@ -164,11 +166,33 @@ Operational configuration, hosting, and secret handling are covered in the [admi
 
 ## Security
 
-- **Authentication model:** local-only accounts. Passwords are hashed with PBKDF2-SHA-256 (120,000 iterations, per-account salt) via Web Crypto, and verified with a constant-time comparison.
+- **Authentication model:** local-only accounts. Usernames, passwords, and progress are created and stored in the browser. Passwords are hashed with PBKDF2-SHA-256 (120,000 iterations, per-account salt) via Web Crypto, and verified with a constant-time comparison.
 - **Not production security:** anyone with access to the browser profile can read or alter stored data. The signup screen and Settings both say so. See [ADR-0002](docs/adr/0002-pbkdf2-local-password-hashing.md).
 - **Secrets:** none are required. There are no API keys, server credentials, or third-party runtime services.
 - **Network:** no telemetry, analytics, advertising, cookies, or external requests.
 - **Reporting a vulnerability:** open an issue at <https://github.com/SixStringBny/gamified-financial-learning/issues>. There is no dedicated security contact or response SLA in this repository; avoid posting exploit details in a public issue. Operational hardening is in the [administrator guide](docs/admin-guide.md#security-and-privacy-checklist).
+
+### Account creation and GitHub Pages
+
+GitHub Pages is static hosting: it serves HTML, CSS, JavaScript, fonts, and icons, but it cannot run account code or provide a server-side authentication boundary. Account creation therefore happens entirely in the browser.
+
+Validated against the live deployment at <https://sixstringbny.github.io/gamified-financial-learning/> on 2026-12-03:
+
+| Check | Result |
+|---|---|
+| Transport | HTTPS with `Strict-Transport-Security: max-age=31556952` |
+| Sign-up network traffic | 10 same-origin `GET` requests; **0 external requests**, 0 non-GET requests, 0 request bodies |
+| Stored account | `localStorage` `coinquest:v1:data` at `version: 1` with a per-account salt and a 44-character base64 PBKDF2 hash |
+| Plaintext password | Not present in stored data |
+| Cookies | None set by the app |
+| Hosting headers | GitHub Pages does not set a Content-Security-Policy for this site |
+
+What this does and does not mean:
+
+- The password is never written to storage or sent over the network; only the salted hash is stored.
+- GitHub Pages cannot authenticate users for the app. Anyone with access to the browser profile, developer tools, or a script running on the page can read or modify the stored account and progress.
+- The app has no server-side secrets, session service, password recovery, or rate limiting. Do not use a real or reused password.
+- The local account is a UX convenience for a prototype, not a security boundary.
 
 ## How to Contribute
 

@@ -4,7 +4,9 @@ All notable changes to CoinQuest are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-03
+### Added
+
+- An explicit local-account security note on sign-up and in Settings, plus a README section documenting the account-creation model and the validated GitHub Pages security posture.
 
 The UI refresh release. XP rules, learning content, progression and the local storage schema are unchanged.
 

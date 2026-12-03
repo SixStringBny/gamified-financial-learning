@@ -326,8 +326,10 @@ export function SettingsPage() {
       <section className="settings__section settings__about" aria-labelledby="about-settings">
         <h2 id="about-settings">About</h2>
         <p>
-          CoinQuest v{APP_VERSION}. An educational prototype, not financial advice. All data stays on this
-          device; local accounts are not secure.
+          CoinQuest v{APP_VERSION}. An educational prototype, not financial advice. Accounts are
+          created and stored in this browser; passwords are hashed locally and nothing is sent to
+          GitHub Pages or any server. Local accounts are not a security boundary: anyone with this
+          browser profile can read or change the data.
         </p>
         <a href={REPO_URL} target="_blank" rel="noreferrer">
           View the project on GitHub

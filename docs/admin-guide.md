@@ -110,6 +110,7 @@ There is no configuration for a server, database, SMTP, OAuth, or analytics beca
 
 - **Server identity:** not applicable. There is no server-side authentication or authorization.
 - **Learner identity:** local-only accounts in `localStorage`. Passwords are hashed with PBKDF2-SHA-256 (120,000 iterations, per-account salt), but this is not a security boundary. Anyone with browser-profile access can read or alter the data. Keep the prototype warning visible. See [ADR-0002](adr/0002-pbkdf2-local-password-hashing.md).
+- **Account creation:** happens entirely in the browser. GitHub Pages is static hosting and never receives usernames, passwords, hashes or progress. A live-deployment check should show only same-origin GET requests during signup, a salt and 44-character base64 hash in `localStorage`, no plaintext password and no cookies. GitHub Pages does not set a site-specific Content-Security-Policy.
 - **Secrets:** none are required at runtime. Do not commit tokens, `.env` files, or credentials. The deploy workflow uses GitHub's OIDC `id-token: write` permission for Pages; it does not store a long-lived deployment secret.
 - **TLS:** provided by GitHub Pages over HTTPS for `*.github.io`. No custom domain or certificate is configured in this repository. If you add one, manage the certificate and DNS in GitHub Pages settings.
 
@@ -192,6 +193,7 @@ GitHub Pages does not provide a one-click rollback to an older artifact in this 
 - [ ] The prototype-only warning remains on signup and in Settings.
 - [ ] Password hashing still uses PBKDF2-SHA-256 with a per-account salt.
 - [ ] No analytics, third-party scripts, or external network calls were added.
+- [ ] A signup smoke check still shows only same-origin GET requests, a salted hash in `localStorage`, no plaintext password and no cookies.
 - [ ] `localStorage` keys remain namespaced and versioned.
 - [ ] The service worker does not cache third-party origins.
 - [ ] GitHub Actions permissions follow least privilege (`contents: read`, plus Pages write/OIDC only in the deploy job).

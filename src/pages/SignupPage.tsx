@@ -52,6 +52,12 @@ export function SignupPage() {
         {addMode ? 'Add another local profile to this device.' : 'Start your financial journey.'}
       </p>
 
+      <p className="auth__security-note" role="note">
+        <strong>Your account is created in this browser.</strong> Your password is hashed on this
+        device before it is stored, and nothing is sent to GitHub Pages or any server. This is a
+        prototype: anyone with access to this browser profile can read or change the data.
+      </p>
+
       <form className="auth__form" onSubmit={submit} noValidate aria-busy={busy}>
         <div className="field">
           <label className="field__label" htmlFor="signup-username">

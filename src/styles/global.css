@@ -1607,6 +1607,22 @@ ul {
   font-size: var(--text-body-sm);
 }
 
+.auth__security-note {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--mint);
+  border-radius: var(--radius-control);
+  background: var(--surface-sunken);
+  color: var(--ink-muted);
+  font-size: var(--text-body-sm);
+  line-height: 1.5;
+}
+
+.auth__security-note strong {
+  color: var(--ink);
+}
+
 .auth__form {
   display: flex;
   flex-direction: column;
