@@ -1,5 +1,6 @@
 import { chromium } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
+import { captureBudgetStates } from './budget-screenshots.mjs'
 import { captureQuizStates } from './quiz-screenshots.mjs'
 
 const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:4173'
@@ -96,10 +97,10 @@ async function main() {
 
   await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Play' }).click()
   await page.getByRole('link', { name: /Budget Testing/ }).click()
-  await page.getByText('Level 13 · Getting Around').waitFor()
+  await page.getByRole('heading', { name: 'Level 13 · Getting Around' }).waitFor()
   await shot('12-budget-map', true)
 
-  await page.getByRole('button', { name: /Level 13/ }).click()
+  await page.getByRole('button', { name: /^Level 13, Getting Around/ }).click()
   await page.getByRole('button', { name: 'Got it' }).waitFor({ timeout: 5_000 })
   await page.waitForTimeout(350)
   await shot('13-budget-rules')
@@ -257,6 +258,7 @@ async function main() {
   await loadingContext.close()
 
   await captureQuizStates(browser, { base: BASE, out: OUT })
+  await captureBudgetStates(browser, { base: BASE, out: OUT })
 
   await browser.close()
 }

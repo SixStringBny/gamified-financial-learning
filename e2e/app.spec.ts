@@ -63,7 +63,7 @@ test('primary navigation reaches every destination', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Choose a game' })).toBeVisible()
 
   await nav.getByRole('link', { name: 'Budget' }).click()
-  await expect(page.getByText('Level 13 · Getting Around')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Level 13 · Getting Around' })).toBeVisible()
 
   await nav.getByRole('link', { name: 'Settings' }).click()
   await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
@@ -124,9 +124,11 @@ test('signup creates a fresh local account with empty states', async ({ page }) 
 test('budget level 13 can be completed and unlocks level 14', async ({ page }) => {
   await loginDemo(page)
   await openPlay(page, 'Budget Testing')
-  await expect(page.getByText('Level 13 · Getting Around')).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByRole('heading', { name: 'Level 13 · Getting Around' })).toBeVisible({
+    timeout: 10_000
+  })
 
-  await page.getByRole('button', { name: /Level 13/ }).click()
+  await page.getByRole('button', { name: /^Level 13, Getting Around/ }).click()
   await dismissIntro(page)
 
   await page.getByRole('button', { name: 'Assign all remaining money to Savings' }).click()

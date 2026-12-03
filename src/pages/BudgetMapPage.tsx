@@ -1,22 +1,11 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { GameTransition } from '../components/GameTransition'
-import { CheckIcon, LockIcon, StarIcon } from '../components/Icons'
+import { CheckIcon, ChevronRightIcon, LockIcon, StarIcon } from '../components/Icons'
 import { Toast } from '../components/Toast'
 import { BUDGET_LEVELS } from '../data/content'
+import { formatRand } from '../lib/format'
 import { useApp } from '../state/AppContext'
-
-const POSITIONS: Record<number, { x: number; y: number }> = {
-  16: { x: 19, y: 14 },
-  15: { x: 47, y: 28 },
-  14: { x: 73, y: 45 },
-  13: { x: 46, y: 60 },
-  12: { x: 19, y: 73 },
-  11: { x: 46, y: 88 }
-}
-
-const PATH =
-  'M 46 88 C 22 84 12 79 19 73 S 41 65 46 60 S 71 51 73 45 S 55 33 47 28 S 23 20 19 14'
 
 export function BudgetMapPage() {
   const { account } = useApp()
@@ -26,7 +15,8 @@ export function BudgetMapPage() {
 
   const { currentLevel, cleared } = account.progress.budget
   const currentDefinition = BUDGET_LEVELS.find((level) => level.id === currentLevel)
-  const allCleared = cleared.length >= 6
+  const allCleared = cleared.length >= BUDGET_LEVELS.length
+  const progress = Math.round((cleared.length / BUDGET_LEVELS.length) * 100)
 
   function openLevel(id: number, locked: boolean) {
     if (locked) {
@@ -39,68 +29,94 @@ export function BudgetMapPage() {
   return (
     <GameTransition>
       <div className="budget-map-page">
-        <div className="budget-map__summary">
+        <header className="budget-map__summary">
           <p className="budget-map__eyebrow">Budget Testing</p>
-          <p className="budget-map__current">
+          <h1 className="budget-map__current">
             {allCleared
               ? 'All six levels cleared'
               : `Level ${currentLevel}${currentDefinition ? ` \u00b7 ${currentDefinition.title}` : ''}`}
+          </h1>
+          <p className="budget-map__hint">
+            Each level is a month. Cover every minimum, give every rand a job and protect at least
+            R100 of savings.
           </p>
-          <p className="budget-map__hint">Tap a level to play. Clear each one to unlock the next.</p>
-        </div>
+          <div className="budget-map__progress">
+            <div
+              className="budget-progress"
+              role="progressbar"
+              aria-label={`${cleared.length} of ${BUDGET_LEVELS.length} levels cleared`}
+              aria-valuemin={0}
+              aria-valuemax={BUDGET_LEVELS.length}
+              aria-valuenow={cleared.length}
+            >
+              <span className="budget-progress__fill" style={{ width: `${progress}%` }} />
+            </div>
+            <span className="budget-map__progress-label">
+              {cleared.length} of {BUDGET_LEVELS.length} levels cleared
+            </span>
+          </div>
+        </header>
 
         <div className="budget-map">
-          <span className="budget-map__blob" aria-hidden="true" />
-          <svg className="budget-map__path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <path d={PATH} fill="none" stroke="var(--ink)" strokeWidth="1.6" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
-          </svg>
-
-          {BUDGET_LEVELS.map((level) => {
-            const position = POSITIONS[level.id]
-            const isCleared = cleared.includes(level.id)
-            const isCurrent = level.id === currentLevel && !isCleared
-            const locked = !isCleared && !isCurrent
-            const className = [
-              'budget-node',
-              isCleared ? 'is-cleared' : '',
-              isCurrent ? 'is-current' : '',
-              locked ? 'is-locked' : ''
-            ]
-              .filter(Boolean)
-              .join(' ')
-            return (
-              <button
-                key={level.id}
-                type="button"
-                className={className}
-                style={{ left: `${position.x}%`, top: `${position.y}%` }}
-                onClick={() => openLevel(level.id, locked)}
-                aria-label={`Level ${level.id}, ${level.title}${isCleared ? ', cleared' : locked ? ', locked' : ', current'}`}
-              >
-                <span className="budget-node__number">{level.id}</span>
-                <span className="budget-node__status" aria-hidden="true">
-                  {isCurrent && <StarIcon size={18} strokeWidth={2.2} />}
-                  {isCleared && <CheckIcon size={16} strokeWidth={2.6} />}
-                  {locked && <LockIcon size={14} strokeWidth={2.2} />}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-
-        <div className="budget-map__legend">
-          <span>
-            <i className="legend-dot is-current" /> Current
-          </span>
-          <span>
-            <i className="legend-dot is-cleared" /> Cleared
-          </span>
-          <span>
-            <i className="legend-dot is-locked" /> Locked
-          </span>
-          <span className="budget-map__income">
-            {cleared.length} of {BUDGET_LEVELS.length} levels cleared
-          </span>
+          <ol className="budget-trail">
+            {BUDGET_LEVELS.map((level) => {
+              const isCleared = cleared.includes(level.id)
+              const isCurrent = level.id === currentLevel && !isCleared
+              const locked = !isCleared && !isCurrent
+              const status = isCleared ? 'Cleared' : isCurrent ? 'Current' : 'Locked'
+              const statusClass = isCleared
+                ? 'status-pill status-pill--mint'
+                : isCurrent
+                  ? 'status-pill status-pill--amber'
+                  : 'status-pill'
+              return (
+                <li key={level.id} className="budget-trail__item">
+                  <button
+                    type="button"
+                    className={[
+                      'budget-node',
+                      isCleared ? 'is-cleared' : '',
+                      isCurrent ? 'is-current' : '',
+                      locked ? 'is-locked' : ''
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                    onClick={() => openLevel(level.id, locked)}
+                    aria-label={`Level ${level.id}, ${level.title}, ${status.toLowerCase()}`}
+                    aria-current={isCurrent ? 'step' : undefined}
+                  >
+                    <span className="budget-node__marker" aria-hidden="true">
+                      {isCleared ? (
+                        <CheckIcon size={20} strokeWidth={2.6} />
+                      ) : locked ? (
+                        <LockIcon size={18} strokeWidth={2.2} />
+                      ) : (
+                        <StarIcon size={20} strokeWidth={2.2} />
+                      )}
+                    </span>
+                    <span className="budget-node__body">
+                      <span className="budget-node__title">
+                        Level {level.id} · {level.title}
+                      </span>
+                      <span className="budget-node__meta">
+                        {isCleared
+                          ? `Cleared · income ${formatRand(level.income)}`
+                          : isCurrent
+                            ? `Continue · income ${formatRand(level.income)}`
+                            : `Clear level ${level.id - 1} to unlock`}
+                      </span>
+                    </span>
+                    <span className="budget-node__aside">
+                      <span className={statusClass}>{status}</span>
+                      <span className="budget-node__go" aria-hidden="true">
+                        <ChevronRightIcon size={18} />
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
         </div>
 
         {toast && <Toast message={toast} onDone={() => setToast(null)} />}
