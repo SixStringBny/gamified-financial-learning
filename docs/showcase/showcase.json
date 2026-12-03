@@ -1,0 +1,65 @@
+{
+  "name": "CoinQuest",
+  "generatedAt": "2026-12-03T07:15:25.456Z",
+  "scenes": [
+    {
+      "name": "Start",
+      "screenshots": [
+        {
+          "name": "01-login",
+          "path": "screens/01-login.png"
+        }
+      ]
+    },
+    {
+      "name": "Home and games",
+      "screenshots": [
+        {
+          "name": "02-home",
+          "path": "screens/02-home.png"
+        },
+        {
+          "name": "03-general-knowledge",
+          "path": "screens/03-general-knowledge.png"
+        },
+        {
+          "name": "04-quick-time-choice",
+          "path": "screens/04-quick-time-choice.png"
+        }
+      ]
+    },
+    {
+      "name": "Budget testing",
+      "screenshots": [
+        {
+          "name": "05-budget-map",
+          "path": "screens/05-budget-map.png"
+        },
+        {
+          "name": "06-budget-level",
+          "path": "screens/06-budget-level.png"
+        }
+      ]
+    },
+    {
+      "name": "Badge detail",
+      "screenshots": [
+        {
+          "name": "07-badge-detail",
+          "path": "screens/07-badge-detail.png"
+        }
+      ]
+    },
+    {
+      "name": "Desktop",
+      "screenshots": [
+        {
+          "name": "08-home-desktop",
+          "path": "screens/08-home-desktop.png"
+        }
+      ]
+    }
+  ],
+  "gif": "coinquest.gif",
+  "video": "coinquest.webm"
+}

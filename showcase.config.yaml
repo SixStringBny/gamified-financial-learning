@@ -1,0 +1,159 @@
+name: CoinQuest
+outDir: docs/showcase
+
+build: npm run build
+server:
+  mode: static
+  dir: dist
+  spa: true
+
+context:
+  locale: en-ZA
+  timezoneId: Africa/Johannesburg
+  fixedTime: "2026-12-03T09:00:00+02:00"
+  reducedMotion: reduce
+
+reset:
+  localStorage:
+    - coinquest:v1:data
+    - coinquest:v1:session
+    - coinquest:v1:prefs
+
+viewports:
+  mobile: { width: 390, height: 844 }
+  desktop: { width: 1440, height: 900 }
+
+scenes:
+  - name: Start
+    viewport: mobile
+    steps:
+      - goto: /#/login
+      - waitFor: { role: heading, name: Sign-In }
+      - wait: 300
+      - screenshot: 01-login
+
+  - name: Home and games
+    viewport: mobile
+    steps:
+      - goto: /#/login
+      - waitFor: { role: heading, name: Sign-In }
+      - click: { role: button, name: Try the demo }
+      - waitFor: { role: heading, name: Badges }
+      - wait: 500
+      - screenshot: { name: 02-home, fullPage: true }
+
+      - click: { role: button, name: Play General Knowledge Test }
+      - waitFor: { role: button, name: Got it }
+      - click: { role: button, name: Got it }
+      - waitFor: { text: "Question 1 of 10" }
+      - wait: 300
+      - screenshot: 03-general-knowledge
+
+      - goto: /#/
+      - waitFor: { role: heading, name: Badges }
+      - click: { role: button, name: Play Quick Time Choice }
+      - waitFor: { role: button, name: Got it }
+      - click: { role: button, name: Got it }
+      - waitFor: { text: "Question 1 of 10" }
+      - wait: 200
+      - screenshot: 04-quick-time-choice
+
+  - name: Budget testing
+    viewport: mobile
+    steps:
+      - goto: /#/login
+      - waitFor: { role: heading, name: Sign-In }
+      - click: { role: button, name: Try the demo }
+      - waitFor: { role: heading, name: Badges }
+      - click: { role: button, name: Play Budget Testing }
+      - waitFor: { text: "Level 13 · Getting Around" }
+      - wait: 400
+      - screenshot: { name: 05-budget-map, fullPage: true }
+
+      - click: { role: button, name: "Level 13" }
+      - waitFor: { role: button, name: Got it }
+      - click: { role: button, name: Got it }
+      - waitFor: { text: "Monthly income" }
+      - wait: 300
+      - screenshot: { name: 06-budget-level, fullPage: true }
+
+  - name: Badge detail
+    viewport: mobile
+    steps:
+      - goto: /#/login
+      - waitFor: { role: heading, name: Sign-In }
+      - click: { role: button, name: Try the demo }
+      - waitFor: { role: heading, name: Badges }
+      - click: { role: button, name: "Getting Started!" }
+      - waitFor: { text: "Earned" }
+      - wait: 300
+      - screenshot: 07-badge-detail
+
+  - name: Desktop
+    viewport: desktop
+    steps:
+      - goto: /#/login
+      - waitFor: { role: heading, name: Sign-In }
+      - click: { role: button, name: Try the demo }
+      - waitFor: { role: heading, name: Badges }
+      - wait: 500
+      - screenshot: { name: 08-home-desktop, fullPage: true }
+
+gif:
+  viewport: { width: 1440, height: 900 }
+  size: { width: 1152, height: 720 }
+  fps: 6
+  steps:
+    - caption: [1, "CoinQuest", "Money skills, learned by playing"]
+    - waitFor: { role: heading, name: Sign-In }
+    - wait: 900
+    - click: { role: button, name: Try the demo }
+    - waitFor: { role: heading, name: Badges }
+    - wait: 500
+    - caption: [2, "Home", "Badges, a daily streak and three mini-games"]
+    - wait: 900
+    - click: { role: button, name: Play General Knowledge Test }
+    - waitFor: { role: button, name: Got it }
+    - click: { role: button, name: Got it }
+    - waitFor: { text: "Question 1 of 10" }
+    - wait: 500
+    - caption: [3, "General Knowledge", "Ten questions with an explanation after every answer"]
+    - wait: 900
+    - click: .option
+    - wait: 700
+    - caption: [4, "Learn from feedback", "See why the answer is right, then keep going"]
+    - wait: 900
+    - goto: /#/budget
+    - waitFor: { text: "Level 13 · Getting Around" }
+    - wait: 500
+    - caption: [5, "Budget Testing", "Six months, six budgets, every rand assigned"]
+    - wait: 900
+    - click: { role: button, name: "Level 13" }
+    - waitFor: { role: button, name: Got it }
+    - click: { role: button, name: Got it }
+    - wait: 900
+    - waitFor: { text: "Monthly income" }
+    - wait: 700
+    - caption: [6, "Make a plan", "Cover the minimums and protect R100 of savings"]
+    - wait: 900
+    - scroll: 600
+    - wait: 700
+    - caption: [7, "Every rand has a job", "Assign the full income across needs, wants and savings"]
+    - wait: 1600
+
+video:
+  enabled: true
+  size: { width: 1152, height: 720 }
+
+overlay:
+  background: "rgba(28, 22, 40, 0.94)"
+  accent: "#8938d5"
+  font: "Baloo 2, system-ui, sans-serif"
+  offsetX: 24
+  offsetY: 24
+
+readme:
+  title: CoinQuest visual tour
+  intro: A screenshot and motion tour of the local-first financial-learning app, captured with the demo account across mobile and desktop viewports.
+gallery:
+  title: CoinQuest screenshots
