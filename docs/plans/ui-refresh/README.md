@@ -207,14 +207,14 @@ Sub-agent work is optional and is not started by this plan. Agent type names ref
 
 A phase is done only when all of the following are true:
 
-- [ ] Every task checkbox is complete or explicitly deferred with an approved reason.
-- [ ] Every acceptance criterion is verified by the stated method.
-- [ ] Evidence rows are recorded in the ledger with a result, date and artifact or command.
-- [ ] `npm run test:run` and `npm run build` pass; `npm run test:e2e` passes for phases that touch user flows.
-- [ ] Screenshots affected by the phase are recaptured and reviewed.
-- [ ] Documentation required by `AGENTS.md` is updated in the same change, or the omission is justified in the phase document.
-- [ ] The phase exit gate is signed off by the integrator.
-- [ ] No new known accessibility or data-compatibility regression is open.
+- [x] Every task checkbox is complete or explicitly deferred with an approved reason.
+- [x] Every acceptance criterion is verified by the stated method.
+- [x] Evidence rows are recorded in the ledger with a result, date and artifact or command.
+- [x] `npm run test:run` and `npm run build` pass; `npm run test:e2e` passes for phases that touch user flows.
+- [x] Screenshots affected by the phase are recaptured and reviewed.
+- [x] Documentation required by `AGENTS.md` is updated in the same change, or the omission is justified in the phase document.
+- [x] The phase exit gate is signed off by the integrator.
+- [x] No new known accessibility or data-compatibility regression is open.
 
 Global completion additionally requires:
 
