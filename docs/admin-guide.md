@@ -67,7 +67,7 @@ There are no runtime environment variables and no `.env` file. Configuration is 
 |---|---|---|---|
 | Vite base path | `vite.config.ts` (`base: './'`) | Keeps asset URLs relative to the Pages subpath. | `./` |
 | PWA registration | `vite.config.ts` (`registerType: 'prompt'`) | Offers updates instead of forcing a reload. | `prompt` |
-| Manifest metadata | `vite.config.ts` (`manifest`) | App name, colours, icons, standalone display. | CoinQuest, `#8938d5`, `#00a86b` |
+| Manifest metadata | `vite.config.ts` (`manifest`) | App name, colours, icons, standalone display. | CoinQuest, `#6d28d9`, `#f5f3fa` |
 | Precache patterns | `vite.config.ts` (`workbox.globPatterns`) | Files included in the offline cache. | JS, CSS, HTML, SVG, PNG, fonts, webmanifest |
 | Questions, budgets, badges, XP | `src/data/content.ts` | Content bank and progression tuning. | See file |
 | Demo seed | `src/lib/demo.ts` | Starting state for the demo account. | Level 3, 300 XP |
@@ -85,6 +85,24 @@ Change content or tuning in `src/data/content.ts`, then rebuild. Preserve stable
 - `data-motion="reduce"` and `prefers-reduced-motion: reduce` both suppress non-essential motion; either one is enough and the app toggle does not cancel an OS preference.
 - Preferences are global to the browser profile, not per account. They survive sign-out and sign-in, and the 0.1.0 shape `{ "sound": true }` still loads with defaults.
 - Never remove the legacy fallbacks in `loadPrefs()`; older local data must keep loading without migration.
+
+### Fonts
+
+- Inter Variable and Bricolage Grotesque Variable are installed from Fontsource and bundled by Vite; the build emits two latin `woff2` files of roughly 48 KiB and 41 KiB.
+- There are no remote font requests. If you change the font packages, update the README font table, the `--font-sans` / `--font-display` tokens, and the acknowledgements in the same change.
+- Bricolage Grotesque is display-only at 20px and above. Do not use it for body copy, controls or money.
+
+### Screenshots and the visual showcase
+
+- Run the production preview first, then capture review images:
+  ```bash
+  npm run build
+  npm run preview -- --host 127.0.0.1 --port 4173
+  npm run screenshots
+  ```
+- `scripts/screenshots.mjs` calls the quiz, budget and settings modules. Captures use Chromium, a fixed demo account and Playwright reduced motion so static images show final values and no mid-animation frames.
+- Review every regenerated image for stale copy, the wrong theme or clipped layout before committing.
+- The visual tour in `docs/showcase/` is generated from `showcase.config.yaml` with the showcase workflow. If the workflow or its tooling is unavailable, record the blocker instead of hand-editing a fake tour. Regenerate the screens, GIF and WebM together after any visible UI change.
 
 There is no configuration for a server, database, SMTP, OAuth, or analytics because none exist.
 
@@ -118,11 +136,13 @@ npm run preview -- --host 127.0.0.1 --port 4173
 Then:
 
 1. Open `https://sixstringbny.github.io/gamified-financial-learning/` and confirm the login screen renders.
-2. Select **Try the demo** and confirm the Home screen shows badges, streak, and three games.
-3. Reload and confirm the session persists.
-4. Open DevTools → Application → Service Workers and confirm the service worker is registered; check **Manifest** for the installable app metadata.
-5. In the Actions tab, confirm **Deploy to GitHub Pages** succeeded and the deployed commit matches `main`.
-6. Check the browser console for errors after a game run.
+2. Select **Try the demo** and confirm Home shows the next-action hero, XP panel, seven-day streak strip, named badges and game cards.
+3. Open **Play**, enter one game, and confirm the quiz or budget screen loads.
+4. Reload and confirm the session persists and the theme applies without a flash.
+5. Switch theme, toggle **Reduce motion**, and confirm both survive a reload.
+6. Open DevTools → Application → Service Workers and confirm the service worker is registered; check **Manifest** for the installable app metadata.
+7. In the Actions tab, confirm **Deploy to GitHub Pages** succeeded and the deployed commit matches `main`.
+8. Check the browser console for errors after a game run.
 
 A 404 on a deep link should not occur because the app uses `HashRouter`; routes appear after `/#/`. A blank page usually points to a base-path or failed-asset problem.
 
@@ -162,6 +182,7 @@ GitHub Pages does not provide a one-click rollback to an older artifact in this 
 | `npm run test:e2e` cannot connect | Preview server missing or on another port. | Let Playwright start it, or run `npm run preview -- --host 127.0.0.1 --port 4173` first. |
 | Browser is slow or tests time out | Chromium not installed. | `npx playwright install --with-deps chromium`. |
 | Learner reports lost progress | Private window, cleared site data, or a different browser profile. | Explain that data is local only; there is no server recovery. |
+| Screenshots show mid-animation values | The capture context did not emulate reduced motion. | Keep `reducedMotion: 'reduce'` in the screenshot contexts and recapture. |
 | Theme or motion setting reverts | Browser site data was cleared, or the learner used a different browser profile. | Re-select the choice in **Settings → Appearance**; preferences are not synced between browsers. |
 | Wrong theme flashes on reload | `index.html` pre-paint bootstrap is missing or the prefs key changed. | Restore the bootstrap and keep the key `coinquest:v1:prefs`; verify with a hard reload in dark mode. |
 

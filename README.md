@@ -7,7 +7,7 @@ A gamified financial-learning app for young South Africans. Built from the DAT_3
 
 **Live app:** <https://sixstringbny.github.io/gamified-financial-learning/> · **Demo account:** `demo` / `demo123`, or tap **Try the demo** on the login screen.
 
-**Docs:** [User guide](docs/user-guide.md) · [Administrator guide](docs/admin-guide.md) · [ADR index](docs/adr/index.md) · [Release notes](docs/releases/0.1.0.md) · [Changelog](CHANGELOG.md)
+**Docs:** [User guide](docs/user-guide.md) · [Administrator guide](docs/admin-guide.md) · [ADR index](docs/adr/index.md) · [Release notes](docs/releases/0.2.0.md) · [Changelog](CHANGELOG.md)
 
 ![CoinQuest home](screenshots/03-home.png)
 
@@ -37,12 +37,15 @@ The project began as a set of DAT_33501 prototype screens in [`original-referenc
 
 | Feature | What it does |
 |---|---|
-| **Home** | A six-badge carousel, daily streak card, level bar, and three mini-game entry points. |
+| **Home** | A next-best-action hero, a seven-day streak strip, named badges with earned/locked labels, and a visible XP bar. |
+| **Play hub** | A `/play` destination with a card for each game, showing duration, best score, play count or budget progress. |
 | **General Knowledge** | 10 untimed questions drawn from a 20-question bank, with an explanation after every answer. |
 | **Quick Time Choice** | 10 rapid-fire questions with a 15-second countdown per question and a small speed bonus. |
 | **Budget Testing** | A six-level map (11–16) where you allocate a monthly income, cover every minimum, and save R100. |
 | **Progression** | XP curve, levels, six badges, daily streaks, best scores, and per-account progress. |
 | **Local accounts** | Signup, login, profile, location/status, settings, password change, reset, delete, and add account. |
+| **Appearance** | System, light and dark themes applied before first paint, plus a Reduce motion switch that also respects the OS setting. |
+| **Responsive shell** | A bottom tab bar on mobile and tablet, and a left rail at 1024px and wider. |
 | **Installable PWA** | Works offline after the first visit; updates are offered, never forced mid-game. |
 | **Local only** | No backend, no analytics, and no external network requests. Everything lives in `localStorage`. |
 | **Accessible UI** | 44px tap targets, keyboard focus, labelled fields, native dialogs, `aria-live` updates, and reduced-motion support. |
@@ -63,7 +66,7 @@ The full rules and award table are in the [user guide](docs/user-guide.md#badges
 | Browser tests | Playwright | 1.65.2 |
 | Runtime for builds | Node.js | 22+ |
 
-Styling is plain CSS with design tokens in `src/styles/global.css`; there is no CSS framework or CSS Modules layer. All art and icons are inline SVG. There is no icon library and no raster page background.
+Styling is plain CSS with design tokens in `src/styles/global.css`; there is no CSS framework or CSS Modules layer. Light, dark and system themes come from semantic tokens, and motion is CSS/Web Animations only. All art and icons are inline SVG. There is no icon library and no raster page background.
 
 ## Architecture
 
@@ -85,6 +88,7 @@ Why the boundaries sit here:
 - [ADR-0003: Serve the SPA from GitHub Pages with a relative base and HashRouter](docs/adr/0003-static-hosting-hash-router.md)
 - [ADR-0004: Ship an installable PWA with prompt-based updates](docs/adr/0004-pwa-prompt-updates.md)
 - [ADR-0006: Implement progression as pure functions that return a summary](docs/adr/0006-pure-progression-engine.md)
+- [ADR-0007: Adopt a token-based UI, self-hosted type and light/dark themes](docs/adr/0007-token-based-ui-and-theme.md)
 
 ## Project Structure
 
@@ -93,14 +97,15 @@ src/
   data/content.ts      Badges, question banks, budget levels, XP constants
   lib/                 Crypto, progression, storage, demo seed, formatting, sound, PWA
   state/AppContext.tsx Accounts, session, preferences, and account actions
-  components/          Shell, drawers, sheets, badges, orbs, splash, game UI
-  pages/               Login, signup, home, badge detail, settings, and the three games
-  styles/global.css    Design tokens and all styling
+  components/          Shell, tab bar, rail, sheets, badges, motion, splash, game UI
+  pages/               Login, signup, home, play, badge detail, settings, and the three games
+  styles/global.css    Design tokens, themes, primitives and all styling
 e2e/                   Playwright smoke flows
-scripts/               Screenshot capture
+scripts/               Screenshot capture and game/settings matrices
 public/                PWA icons
 .github/workflows/     CI and GitHub Pages deployment
-docs/                  User guide, administrator guide, ADRs, and release notes
+docs/                  Guides, ADRs, release notes, plans and the visual showcase
+docs/plans/ui-refresh/ UI refresh plan and evidence ledger
 original-reference-material/  Source PDFs, excluded from the build
 screenshots/           Review screenshots referenced by this README
 dist/                  Generated production build (gitignored)
@@ -130,7 +135,7 @@ Open the URL Vite prints (normally `http://localhost:5173`). The first launch se
 | `npm run test:e2e` | Run the Playwright browser tests; builds and previews automatically. |
 | `npm run screenshots` | Capture review screenshots into `screenshots/`; a preview server must already be running. |
 
-Verified in this repository: `npm run test:run` passes 29 tests across 4 files, `npm run test:e2e` passes 5 Playwright smoke tests, and `npm run build` produces the PWA bundle.
+Verified in this repository: `npm run test:run` passes 47 tests across 6 files, `npm run test:e2e` passes 9 Playwright smoke tests, and `npm run build` produces the PWA bundle.
 
 ## Configuration
 
@@ -143,7 +148,7 @@ There are no environment variables or runtime configuration files. Settings are 
 | App manifest | `vite.config.ts` (`manifest`) | CoinQuest, standalone |
 | Questions, budgets, badges, XP | `src/data/content.ts` | See file |
 | Demo seed | `src/lib/demo.ts` | Level 3, 300 XP |
-| Sound preference | `localStorage` key `coinquest:v1:prefs` | `{ "sound": true }` |
+| Sound, theme and motion preference | `localStorage` key `coinquest:v1:prefs` | `{ "sound": true, "theme": "system", "reduceMotion": false }` |
 | Accounts | `localStorage` key `coinquest:v1:data` | `{ version: 1, accounts: [...] }` |
 | Session | `localStorage` key `coinquest:v1:session` | Current account id |
 
@@ -181,7 +186,7 @@ Nothing below is shipped. This repository has no published roadmap and no roadma
 - **Stronger account security.** Local hashing avoids plaintext but is not a security boundary; real authentication needs a backend.
 - **Password recovery.** There is no reset channel; a forgotten password means a new local account.
 - **More content and localisation.** The banks are fixed at 20 questions per quiz and six budget levels, in English with rand amounts.
-- **Broader browser coverage.** The Playwright suite is a five-test smoke set, not exhaustive coverage.
+- **Broader browser coverage.** The Playwright suite is a nine-test smoke set, not exhaustive coverage.
 - **Content scaling.** `src/data/content.ts` is a single module and would benefit from splitting if the bank grows substantially.
 
 Good first contributions are additional reviewed questions, clearer explanations, accessibility fixes, and tests around edge cases in streaks or budget validation.
@@ -192,7 +197,7 @@ MIT — see [LICENSE](LICENSE).
 
 ## Acknowledgements
 
-- The DAT_33501 prototype PDFs in [`original-reference-material/DAT_33501_Prototype`](original-reference-material/DAT_33501_Prototype), which supplied the visual direction, screen flows, and learning content.
+- The DAT_33501 prototype PDFs in [`original-reference-material/DAT_33501_Prototype`](original-reference-material/DAT_33501_Prototype), which supplied the screen flows and learning content. The prototype's visual direction was intentionally superseded in 0.2.0 by [ADR-0007](docs/adr/0007-token-based-ui-and-theme.md).
 - [React](https://react.dev/), [Vite](https://vite.dev/), and [React Router](https://reactrouter.com/).
 - [`vite-plugin-pwa`](https://vite-pwa-org.netlify.app/) and [Workbox](https://developer.chrome.com/docs/workbox/) for the installable, offline build.
 - [Fontsource](https://fontsource.org/) for self-hosted Inter and Bricolage Grotesque (SIL Open Font License 1.1).
