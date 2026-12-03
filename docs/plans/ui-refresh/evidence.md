@@ -101,14 +101,14 @@ Result: Pass / Fail with exceptions listed
 
 | ID | Criterion | Type | Artifact / command / link | Captured by | Date | Result | Status |
 |---|---|---|---|---|---|---|---|
-| EV-P2-01 | AC-P2-1 | Screenshot | Login and signup, mobile and desktop, light and dark; error and loading states | Integrator | — | — | Pending |
-| EV-P2-02 | AC-P2-2, AC-P2-3 | Screenshot | Home demo and empty account; recommendation verified against expected game/level | Integrator | — | — | Pending |
-| EV-P2-03 | AC-P2-4 | Command | `npm run test:run -- src/lib/streak.test.ts` plus five rendered streak states | Integrator | — | — | Pending |
-| EV-P2-04 | AC-P2-5 | Screenshot | `/play` hub at 390 and 1280; navigation to all three games | Integrator | — | — | Pending |
-| EV-P2-05 | AC-P2-6, AC-P2-7 | Audit | Profile popover/sheet, focus restore, Escape, toast live region, drawer removed | Integrator | — | — | Pending |
-| EV-P2-06 | AC-P2-8 | Audit | 320/390/768/1280 light/dark, no horizontal scroll, 44px targets | Integrator | — | — | Pending |
-| EV-P2-07 | AC-P2-9 | CI | `npm run test:e2e` run link or local summary | Integrator | — | — | Pending |
-| EV-P2-GATE | Phase 2 gate | Gate | All P2 rows reviewed; gate signed off | Integrator | — | — | Pending |
+| EV-P2-01 | AC-P2-1 | Screenshot | Commit `fc75270`. `01-login`, `02-signup` (390 light), `22-login-dark-390` / `22-signup-dark-390`, `23-login-1280` / `23-signup-1280`, `24-login-dark-1280` / `24-signup-dark-1280`, `25-login-error`, `26-login-loading`. Labels, inline alert, 16px inputs, disabled `aria-busy` form and `Signing in…` verified; user approved the copy table on 2026-12-03. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P2-02 | AC-P2-2, AC-P2-3 | Screenshot | `03-home` (demo, 390 light), `16-home-empty` (fresh account), `17-home-320`, `18-home-dark-390`, `19-home-dark-1280`, `20-home-light-1280`, `21-home-dark-320`. Demo shows level 3, streak 3, budget level 13 and three badges. `recommend.test.ts` 7/7: fresh → General Knowledge, demo → `/budget/13`, budget-complete → least-played, stable tie-break. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P2-03 | AC-P2-4 | Command | `streak.test.ts` 6/6: empty, live, at-risk, ended, count >7 and labels. Rendered states in `27-streak-empty`, `28-streak-live`, `29-streak-at-risk`, `30-streak-ended`, `31-streak-long`; stale chains show “Last streak” and are never presented as live. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P2-04 | AC-P2-5 | Screenshot | `04-play` (390) and `32-play-1280`. The hub lists General Knowledge, Quick Time Choice and Budget Testing with description, duration and stats; the e2e navigation test follows every card route, and the budget test reaches level 13. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P2-05 | AC-P2-6, AC-P2-7 | Audit | `05-profile-menu` (mobile sheet) plus desktop e2e popover test. Mobile is a native modal dialog with focus restoration; desktop is an anchored dialog with first-action focus, Escape, outside-click and trigger focus restore. Availability switch, location, status, Settings, Add account and Sign out all work. Toast remains `role="status" aria-live="polite"` above the tab bar. Drawer code, CSS, copy and screenshot are removed. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P2-06 | AC-P2-8 | Audit | Automated layout audit at 320/390/768/1280 × light/dark across `/`, `/play`, badge detail and Settings: 0px horizontal overflow on every combination, exactly one `h1`, no visible button/nav target below 44×44. At 320–768 `.app-main` bottom padding is 88px against a 65px tab bar; at 1280 it is 56px with the rail. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P2-07 | AC-P2-9 | Command | `npm run test:e2e`: 7/7 pass in 26.3 s (demo/profile, desktop popover, four destinations, General Knowledge, signup, budget unlock, Quick Time Choice). `npm run screenshots`: 31 captures exit 0 plus five streak captures. `showcase.config.yaml` selectors updated and validated by the screenshot run. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P2-GATE | Phase 2 gate | Gate | All P2 rows reviewed and Pass. Copy approved by the user; demo flow login → Home → Play → game works; fresh account shows the empty state; drawer fully removed; `CHANGELOG.md` has the user-visible entry; `src/data/content.ts` and `src/lib/progress.ts` unchanged. P3, P4 and P5 set Ready. Gate signed off 2026-12-03. | Integrator | 2026-12-03 | Signed off | Pass |
 
 <a id="p3"></a>
 ## P3 — Quiz experiences

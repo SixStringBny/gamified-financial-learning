@@ -170,6 +170,20 @@ async function main() {
     await viewportContext.close()
   }
 
+  const playContext = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    serviceWorkers: 'block'
+  })
+  const playPage = await playContext.newPage()
+  await playPage.goto(BASE)
+  await playPage.getByRole('button', { name: 'Try the demo' }).click()
+  await playPage.getByRole('heading', { name: HOME_NAME }).waitFor({ timeout: 10_000 })
+  await playPage.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Play' }).click()
+  await playPage.getByRole('heading', { name: 'Choose a game' }).waitFor()
+  await playPage.screenshot({ path: `${OUT}/32-play-1280.png` })
+  console.log('captured 32-play-1280')
+  await playContext.close()
+
   // Authentication matrix: 390 and 1280, light and dark.
   for (const [label, width, height, theme] of [
     ['22-login-dark-390', 390, 844, 'dark'],
