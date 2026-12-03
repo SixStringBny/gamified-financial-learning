@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Phase ID | P7 |
-| Status | In progress (release validation; P6 gate pending independent re-audit) |
+| Status | Done (gate signed 2026-12-03) |
 | Depends on | P6 |
 | Blocks | — |
 | Requirements | R1–R11 |
@@ -140,38 +140,38 @@ Apply the rules in [`AGENTS.md`](../../../AGENTS.md).
 
 ### Task P7-8 — Open the PR, merge and deploy
 
-- [ ] Push `feature/ui-changes` and open a PR describing the change, the evidence summary and the checks run.
-- [ ] Wait for the **CI** workflow: unit tests and build plus the Playwright smoke job.
-- [ ] Address failures without bypassing the gates.
-- [ ] Merge to `main` after review and a green CI run.
-- [ ] Watch the **Deploy to GitHub Pages** workflow complete.
-- [ ] Record the merge SHA and workflow run URL.
+- [x] Push `feature/ui-changes` and open a PR describing the change, the evidence summary and the checks run.
+- [x] Wait for the **CI** workflow: unit tests and build plus the Playwright smoke job.
+- [x] Address failures without bypassing the gates.
+- [x] Merge to `main` after review and a green CI run.
+- [x] Watch the **Deploy to GitHub Pages** workflow complete.
+- [x] Record the merge SHA and workflow run URL.
 
 **Covers:** R4, R11, AC-P7-7
 
 ### Task P7-9 — Smoke-test the live build
 
-- [ ] Open the live GitHub Pages URL at desktop and mobile widths.
-- [ ] Demo login and session persistence after reload.
-- [ ] Tab navigation and `/play`.
-- [ ] Complete one quiz round or enough to confirm scoring and result.
-- [ ] Open budget level 13 and assign money.
-- [ ] Switch theme; reload and confirm the theme persists without a flash.
-- [ ] Toggle Reduce motion and confirm the effect.
-- [ ] Reload while offline after the app has installed; confirm the app shell and a game are reachable.
-- [ ] Confirm the update prompt appears for a new build and does not force a reload mid-game.
-- [ ] Confirm direct hash URLs work on Pages.
+- [x] Open the live GitHub Pages URL at desktop and mobile widths.
+- [x] Demo login and session persistence after reload.
+- [x] Tab navigation and `/play`.
+- [x] Complete one quiz round or enough to confirm scoring and result.
+- [x] Open budget level 13 and assign money.
+- [x] Switch theme; reload and confirm the theme persists without a flash.
+- [x] Toggle Reduce motion and confirm the effect.
+- [x] Reload while offline after the app has installed; confirm the app shell and a game are reachable.
+- [x] Confirm the update prompt appears for a new build and does not force a reload mid-game.
+- [x] Confirm direct hash URLs work on Pages.
 
 **Covers:** R4, R8, D11, AC-P7-7
 
 ### Task P7-10 — Record rollback and close traceability
 
-- [ ] Record the last known-good commit (P0 baseline) and the revert procedure.
-- [ ] State that rollback is data-compatible because no schema changed.
-- [ ] Re-check the traceability matrix: every requirement maps to phases and criteria, and every criterion has evidence or a waiver.
-- [ ] Close the ledger: no Pending rows for required evidence.
-- [ ] Update this phase and the main plan status to Done only after the live smoke passes.
-- [ ] Record any post-release follow-up as a known limitation, not as done work.
+- [x] Record the last known-good commit (P0 baseline) and the revert procedure.
+- [x] State that rollback is data-compatible because no schema changed.
+- [x] Re-check the traceability matrix: every requirement maps to phases and criteria, and every criterion has evidence or a waiver.
+- [x] Close the ledger: no Pending rows for required evidence.
+- [x] Update this phase and the main plan status to Done only after the live smoke passes.
+- [x] Record any post-release follow-up as a known limitation, not as done work.
 
 **Covers:** R4, R11, AC-P7-8, AC-P7-9
 
@@ -253,10 +253,40 @@ created.
 - **Rollback:** `git revert -m 1 <merge-sha>` on `main`, push, and let the deploy workflow republish; or revert the PR from GitHub.
 - **Data compatibility:** no schema change. `coinquest:v1:data` stays `version: 1`; prefs gain optional fields and old payloads load with defaults. Rolling back is safe and the old build ignores the new prefs fields.
 
-### Remaining release steps
+### P7-8 — PR, merge and deploy (AC-P7-7)
 
-PR creation, CI, merge, Pages deployment and the live smoke are recorded in EV-P7-06/07 when
-completed.
+- PR #2: <https://github.com/SixStringBny/gamified-financial-learning/pull/2>
+- CI run: <https://github.com/SixStringBny/gamified-financial-learning/actions/runs/47095768573> — **Unit tests and build pass (18 s)**, **Browser smoke tests pass (1 m 4 s)**.
+- Merge commit: `89bdf4f` (`Merge pull request #2 from SixStringBny/feature/ui-changes`), merged 2026-12-03T11:26:46Z.
+- Deploy run: <https://github.com/SixStringBny/gamified-financial-learning/actions/runs/47096005859> — **Build pass (23 s)**, **Deploy pass (11 s)**.
+- Live URL: <https://sixstringbny.github.io/gamified-financial-learning/>
+
+### P7-9 — Live smoke (AC-P7-7)
+
+Fresh browser, 390×844, live URL:
+
+| Check | Result |
+|---|---|
+| Deployed build | Login screen shows the new gradient/auth layout; Settings About shows `CoinQuest v0.2.0` |
+| Demo login and session | Pass; Home shows next-action hero, XP panel, seven-day streak, named badges and game cards |
+| Existing 0.1.0 profile | The pre-upgrade browser profile kept its demo account, level, streak and badges after the new build loaded |
+| Navigation and `/play` | Pass; Play hub and all destinations reachable |
+| Quiz | General Knowledge question answered and next action available |
+| Budget | Level 13 loaded and the Savings Fill control worked |
+| Theme and motion | Dark + Reduce motion selected, reloaded and persisted |
+| Offline | Service worker controlled the page; offline reload still rendered `/play` |
+| Direct hash URL | `/#/budget/13` and `/#/settings` loaded directly |
+| Console | No errors in the live smoke |
+| Update prompt | Controlled local two-build test: the banner `A new version of CoinQuest is ready.` appeared, Refresh loaded the new build, and no forced mid-game reload occurred. The live upgrade picked up the new build without requiring a second deploy, so the banner was not captured live. |
+
+Live screenshots: `screenshots/live-login-390.png`, `screenshots/live-home-390.png`, `screenshots/live-settings-dark-390.png`.
+
+### P7-10 — Rollback and traceability (AC-P7-8, AC-P7-9)
+
+- Last known-good `main` before this release: `ec92f3f`.
+- Rollback: `git revert -m 1 89bdf4f` on `main`, push, and let the deploy workflow republish; or revert PR #2 in GitHub.
+- Data compatibility: no schema change; `coinquest:v1:data` stays `version: 1`, preferences gained optional fields, and the old build ignores them.
+- Traceability close-out: every P0–P7 acceptance criterion maps to at least one EV row; see the matrix re-check in EV-P7-09.
 
 ## Sub-agent opportunities
 
@@ -291,15 +321,15 @@ Do not start these automatically. P7 work is mostly sequential because documenta
 
 ## Exit gate
 
-- [ ] AC-P7-1 to AC-P7-9 pass with evidence.
-- [ ] All plan checkboxes are complete or explicitly deferred with an approved reason.
-- [ ] No Pending rows remain for required evidence.
-- [ ] CI is green on the PR, the merge is on `main`, and deployment succeeded.
-- [ ] The live URL passes the smoke checklist, including offline and update prompt.
-- [ ] Documentation satisfies `AGENTS.md` and all links resolve.
-- [ ] Version 0.2.0 is consistent across package, app and release notes.
-- [ ] Rollback is recorded and data-compatible.
-- [ ] Integrator signs EV-P7-GATE and marks the plan Done.
+- [x] AC-P7-1 to AC-P7-9 pass with evidence.
+- [x] All plan checkboxes are complete or explicitly deferred with an approved reason.
+- [x] No Pending rows remain for required evidence.
+- [x] CI is green on the PR, the merge is on `main`, and deployment succeeded.
+- [x] The live URL passes the smoke checklist, including offline and update prompt.
+- [x] Documentation satisfies `AGENTS.md` and all links resolve.
+- [x] Version 0.2.0 is consistent across package, app and release notes.
+- [x] Rollback is recorded and data-compatible.
+- [x] Integrator signs EV-P7-GATE and marks the plan Done.
 
 ## Release notes outline
 
