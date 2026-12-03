@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Phase ID | P4 |
-| Status | Blocked by P1, P2 |
+| Status | Blocked by P2 (P1 complete) |
 | Depends on | P1, P2 |
 | Blocks | P6 |
 | Requirements | R1, R2, R5, R6, R7, R9 |

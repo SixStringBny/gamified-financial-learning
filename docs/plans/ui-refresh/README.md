@@ -1,6 +1,6 @@
 # CoinQuest UI Refresh — Implementation Plan
 
-- **Status:** P0 done (2026-12-03); P1 ready to start
+- **Status:** P0 and P1 done (2026-12-03); P2 ready to start
 - **Branch:** `feature/ui-changes`
 - **Created:** 2026-12-03
 - **Target release:** 0.2.0
@@ -134,8 +134,8 @@ Requirement IDs are derived from the original request and the confirmed answers,
 | Phase | Document | Depends on | Blocks | Status | Exit gate |
 |---|---|---|---|---|---|
 | P0 | [Baseline and guardrails](01-baseline-and-guardrails.md) | — | P1 | Done | Baseline captured, inventory complete, guards recorded |
-| P1 | [Design foundation](02-design-foundation.md) | P0 | P2, P3, P4, P5 | Ready | Tokens, fonts, themes and shell primitives verified |
-| P2 | [Shell, auth, Home and Play](03-shell-auth-home-play.md) | P1 | P3, P4, P5 | Blocked | Navigation, auth, Home hero, streak, badges and `/play` verified |
+| P1 | [Design foundation](02-design-foundation.md) | P0 | P2, P3, P4, P5 | Done | Tokens, fonts, themes and shell primitives verified |
+| P2 | [Shell, auth, Home and Play](03-shell-auth-home-play.md) | P1 | P3, P4, P5 | Ready | Navigation, auth, Home hero, streak, badges and `/play` verified |
 | P3 | [Quiz experiences](04-quiz-experiences.md) | P1, P2 | P6 | Blocked | Both quiz games complete and persist XP |
 | P4 | [Budget experience](05-budget-experience.md) | P1, P2 | P6 | Blocked | Map and level flow complete, unlock persists |
 | P5 | [Settings and appearance](06-settings-and-appearance.md) | P1, P2 | P6 | Blocked | Theme and motion controls persist; settings intact |
@@ -158,6 +158,8 @@ flowchart LR
 **Critical path:** P0 → P1 → P2 → P6 → P7.
 
 **Parallel after P2:** P3, P4 and P5 touch mostly disjoint files and may run concurrently, subject to the file-ownership rules below. P6 starts only when all three are merged.
+
+**Status note:** P3, P4 and P5 remain Blocked after P1 because P2 is their dependency. P1's exit gate records this deliberate deviation from its phase-document wording; the dependency table is authoritative.
 
 **Status values:** Planned (not started) · Ready (preconditions met, can start) · In progress · Blocked (dependency or decision outstanding) · Done (exit gate signed off).
 
@@ -323,7 +325,7 @@ Ratings are initial planning estimates and are revisited at each gate.
 
 | Document | Change | Phase |
 |---|---|---|
-| `README.md` | Font table, styling paragraph, feature list, screenshots, acknowledgements. | P7 |
+| `README.md` | Font table and acknowledgement already updated in P1; styling paragraph, feature list and screenshots in P7. | P1, P7 |
 | `CHANGELOG.md` | Unreleased entries during work; move to 0.2.0 at release. | P2–P7 |
 | `docs/releases/0.2.0.md` | New release notes. | P7 |
 | `docs/user-guide.md` | Navigation, `/play`, theme and motion settings, renamed controls. | P7 |
