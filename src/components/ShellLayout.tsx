@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useApp } from '../state/AppContext'
@@ -19,6 +19,7 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
 export function ShellLayout() {
   const { account, level } = useApp()
   const [profileOpen, setProfileOpen] = useState(false)
+  const closeProfile = useCallback(() => setProfileOpen(false), [])
   const location = useLocation()
 
   useEffect(() => {
@@ -84,7 +85,7 @@ export function ShellLayout() {
       </div>
 
       <TabBar />
-      <ProfileMenu open={profileOpen} onClose={() => setProfileOpen(false)} />
+      <ProfileMenu open={profileOpen} onClose={closeProfile} />
     </div>
   )
 }

@@ -4,7 +4,17 @@ All notable changes to CoinQuest are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- Light, dark and system themes, plus a Reduce motion preference, stored on this device.
+- A Play hub at `/play` with cards for all three games, showing best scores, play counts and budget progress.
+- Home now leads with a next-best-action card, a seven-day streak strip and named badges with earned/locked labels.
+
+### Changed
+
+- Replaced the decorative Baloo 2 and Caveat type system with self-hosted Inter and Bricolage Grotesque.
+- Replaced the hamburger drawer with a bottom tab bar on mobile and a side rail on desktop.
+- Refreshed interface copy across sign-in, sign-up, Home, Play and the profile menu; game names and learning content are unchanged.
 
 ## [0.1.0] - 2026-12-02
 

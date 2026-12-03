@@ -3,9 +3,15 @@ import type { Page } from '@playwright/test'
 
 async function loginDemo(page: Page) {
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Sign-In' })).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible({ timeout: 10_000 })
   await page.getByRole('button', { name: 'Try the demo' }).click()
-  await expect(page.getByRole('heading', { name: 'Badges' })).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByRole('heading', { name: 'Hi, demo' })).toBeVisible({ timeout: 10_000 })
+}
+
+async function openPlay(page: Page, game: 'General Knowledge' | 'Quick Time Choice' | 'Budget Testing') {
+  await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Play' }).click()
+  await expect(page.getByRole('heading', { name: 'Choose a game' })).toBeVisible()
+  await page.getByRole('link', { name: new RegExp(game) }).click()
 }
 
 async function dismissIntro(page: Page) {
@@ -14,23 +20,56 @@ async function dismissIntro(page: Page) {
   await gotIt.click()
 }
 
-test('demo login, home state and session persistence', async ({ page }) => {
+test('demo login, home state and profile focus', async ({ page }) => {
   await loginDemo(page)
-  await expect(page.getByText('Lv 3')).toBeVisible()
+  await expect(page.getByText('Lv 3').first()).toBeVisible()
   await expect(page.getByRole('button', { name: /Getting Started!, earned/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Streak' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'All games' })).toBeVisible()
 
   const profileTrigger = page.getByRole('button', { name: /Profile menu, level 3/ })
   await profileTrigger.click()
-  await expect(page.getByRole('menu')).toBeVisible()
-  await profileTrigger.click()
-  await expect(page.getByRole('menu')).toBeHidden()
-  await profileTrigger.click()
-  await expect(page.getByText('demo', { exact: true })).toBeVisible()
-  await expect(page.getByRole('menuitemcheckbox', { name: 'Available' })).toBeChecked()
+  await expect(page.getByRole('dialog', { name: 'Profile' })).toBeVisible()
+  await expect(page.getByRole('switch', { name: /Available/ })).toBeChecked()
 
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog', { name: 'Profile' })).toBeHidden()
+  await expect(profileTrigger).toBeFocused()
+
+  await profileTrigger.click()
+  await page.getByRole('button', { name: /Settings/ }).click()
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
+
+  await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Home' }).click()
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Badges' })).toBeVisible({ timeout: 10_000 })
-  await expect(page.getByText('Lv 3')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Hi, demo' })).toBeVisible()
+})
+
+test('desktop profile menu opens as an anchored popover', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await loginDemo(page)
+  const profileTrigger = page.getByRole('button', { name: /Profile menu, level 3/ })
+  await profileTrigger.click()
+  await expect(page.getByRole('dialog', { name: 'Profile menu' })).toBeVisible()
+  await page.getByRole('button', { name: /Settings/ }).click()
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
+})
+
+test('primary navigation reaches every destination', async ({ page }) => {
+  await loginDemo(page)
+  const nav = page.getByRole('navigation', { name: 'Primary' })
+
+  await nav.getByRole('link', { name: 'Play' }).click()
+  await expect(page.getByRole('heading', { name: 'Choose a game' })).toBeVisible()
+
+  await nav.getByRole('link', { name: 'Budget' }).click()
+  await expect(page.getByText('Level 13 · Getting Around')).toBeVisible()
+
+  await nav.getByRole('link', { name: 'Settings' }).click()
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
+
+  await nav.getByRole('link', { name: 'Home' }).click()
+  await expect(page.getByRole('heading', { name: 'Hi, demo' })).toBeVisible()
 })
 
 test('general knowledge run completes and persists XP', async ({ page }) => {
@@ -40,7 +79,7 @@ test('general knowledge run completes and persists XP', async ({ page }) => {
     return data.accounts[0].progress.xp as number
   })
 
-  await page.getByRole('button', { name: 'Play General Knowledge Test' }).click()
+  await openPlay(page, 'General Knowledge')
   await dismissIntro(page)
 
   for (let index = 0; index < 10; index += 1) {
@@ -58,20 +97,22 @@ test('general knowledge run completes and persists XP', async ({ page }) => {
   expect(after).toBeGreaterThan(before)
 
   await page.getByRole('button', { name: 'Back to home' }).click()
-  await expect(page.getByRole('heading', { name: 'Badges' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Hi, demo' })).toBeVisible()
 })
 
 test('signup creates a fresh local account with empty states', async ({ page }) => {
   await page.goto('/#/signup')
-  await expect(page.getByRole('heading', { name: 'Make an account' })).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByRole('heading', { name: 'Create your account' })).toBeVisible({
+    timeout: 10_000
+  })
   await page.getByLabel('Username').fill('Thandi_01')
   await page.getByLabel('Password', { exact: true }).fill('secret1')
   await page.getByLabel('Confirm password').fill('secret1')
-  await page.getByRole('button', { name: 'Do It!' }).click()
+  await page.getByRole('button', { name: 'Create account' }).click()
 
-  await expect(page.getByRole('heading', { name: 'Badges' })).toBeVisible({ timeout: 10_000 })
-  await expect(page.getByText('Lv 1')).toBeVisible()
-  await expect(page.getByText('Start your streak')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Hi, Thandi_01' })).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByText('Lv 1').first()).toBeVisible()
+  await expect(page.getByText(/Start your streak/)).toBeVisible()
 
   const accounts = await page.evaluate(() => {
     const data = JSON.parse(localStorage.getItem('coinquest:v1:data') ?? '{}')
@@ -82,7 +123,7 @@ test('signup creates a fresh local account with empty states', async ({ page }) 
 
 test('budget level 13 can be completed and unlocks level 14', async ({ page }) => {
   await loginDemo(page)
-  await page.getByRole('button', { name: 'Play Budget Testing' }).click()
+  await openPlay(page, 'Budget Testing')
   await expect(page.getByText('Level 13 · Getting Around')).toBeVisible({ timeout: 10_000 })
 
   await page.getByRole('button', { name: /Level 13/ }).click()
@@ -97,7 +138,7 @@ test('budget level 13 can be completed and unlocks level 14', async ({ page }) =
 
 test('quick time choice answers advance the round', async ({ page }) => {
   await loginDemo(page)
-  await page.getByRole('button', { name: 'Play Quick Time Choice' }).click()
+  await openPlay(page, 'Quick Time Choice')
   await dismissIntro(page)
 
   await expect(page.getByText('Question 1 of 10')).toBeVisible()

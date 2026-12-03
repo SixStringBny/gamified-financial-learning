@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { BadgeTile } from '../components/BadgeTile'
+import { ArrowLeftIcon } from '../components/Icons'
 import { BADGE_BY_ID } from '../data/content'
 import { formatDate } from '../lib/format'
 import { useApp } from '../state/AppContext'
@@ -24,16 +25,23 @@ export function BadgeDetailPage() {
   const earnedAt = account?.progress.badges[badge.id]
   return (
     <div className="page badge-detail">
+      <Link className="text-back" to="/">
+        <ArrowLeftIcon size={18} /> Back to home
+      </Link>
+
       <div className="badge-detail__hero">
         <BadgeTile badge={badge} earned={Boolean(earnedAt)} size="lg" />
       </div>
+
       <h1 className="badge-detail__title">{badge.name}</h1>
-      <p className={`badge-detail__status ${earnedAt ? 'is-earned' : ''}`}>
+      <span className={`status-pill ${earnedAt ? 'status-pill--mint' : ''}`}>
         {earnedAt ? `Earned ${formatDate(earnedAt)}` : 'Locked'}
-      </p>
+      </span>
+
       <div className="badge-detail__card">
         <p>{badge.description}</p>
       </div>
+
       {!earnedAt && (
         <div className="badge-detail__hint">
           <strong>How to unlock</strong>

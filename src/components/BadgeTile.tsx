@@ -34,16 +34,20 @@ interface BadgeTileProps {
 }
 
 export function BadgeTile({ badge, earned, size = 'md', onClick }: BadgeTileProps) {
-  const glyphSize = size === 'lg' ? 120 : size === 'sm' ? 38 : 48
+  const glyphSize = size === 'lg' ? 104 : size === 'sm' ? 30 : 44
   const className = `badge-tile badge-tile--${size} ${earned ? 'is-earned' : 'is-locked'}`
   const content = (
     <>
       <span className="badge-tile__glyph" aria-hidden="true">
         <BadgeGlyph icon={badge.icon} size={glyphSize} />
       </span>
+      <span className="badge-tile__meta">
+        <span className="badge-tile__name">{badge.name}</span>
+        <span className="badge-tile__status">{earned ? 'Earned' : 'Locked'}</span>
+      </span>
       {!earned && (
         <span className="badge-tile__lock" aria-hidden="true">
-          <LockIcon size={size === 'lg' ? 22 : 14} strokeWidth={2.2} />
+          <LockIcon size={size === 'lg' ? 20 : 13} strokeWidth={2.2} />
         </span>
       )}
     </>
