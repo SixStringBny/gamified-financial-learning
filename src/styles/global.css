@@ -54,6 +54,9 @@
   --ink-on-amber: #2f2100;
   --hero-gradient: linear-gradient(135deg, #4c1d95 0%, #6d28d9 52%, #065f46 100%);
   --primary-gradient: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+  --signup-gradient: linear-gradient(135deg, #005c3a 0%, #4c1d95 100%);
+  --brand-solid: #4c1d95;
+  --focus-halo: #ffffff;
 
   /* Typography */
   --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -184,6 +187,9 @@
   --ink-on-amber: #2f2100;
   --hero-gradient: linear-gradient(135deg, #4c1d95 0%, #6d28d9 52%, #065f46 100%);
   --primary-gradient: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 100%);
+  --signup-gradient: linear-gradient(135deg, #005c3a 0%, #4c1d95 100%);
+  --brand-solid: #4c1d95;
+  --focus-halo: #0f0c16;
 
   color-scheme: dark;
 }
@@ -217,6 +223,9 @@
     --ink-on-amber: #2f2100;
     --hero-gradient: linear-gradient(135deg, #4c1d95 0%, #6d28d9 52%, #065f46 100%);
     --primary-gradient: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 100%);
+    --signup-gradient: linear-gradient(135deg, #005c3a 0%, #4c1d95 100%);
+    --brand-solid: #4c1d95;
+    --focus-halo: #0f0c16;
 
     color-scheme: dark;
   }
@@ -290,6 +299,8 @@ ul {
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
+  /* Two-tone ring: the halo keeps the focus indicator visible on brand gradients. */
+  box-shadow: 0 0 0 2px var(--focus-halo) !important;
 }
 
 ::selection {
@@ -464,7 +475,7 @@ ul {
   flex: 0 0 auto;
   width: 52px;
   height: 30px;
-  border: 2px solid var(--line-strong);
+  border: 2px solid var(--ink-subtle);
   border-radius: var(--radius-pill);
   background: var(--surface-sunken);
   transition:
@@ -1035,18 +1046,18 @@ ul {
   background: var(--on-brand);
 }
 
-.hero-card__action {
+.hero-card .hero-card__action {
   position: relative;
   z-index: 1;
   margin-top: var(--space-4);
   background: var(--on-brand);
-  color: var(--primary);
+  color: var(--brand-solid);
   box-shadow: none;
 }
 
-.hero-card__action:hover:not(:disabled) {
+.hero-card .hero-card__action:hover:not(:disabled) {
   filter: none;
-  background: color-mix(in srgb, var(--on-brand) 90%, transparent);
+  background: color-mix(in srgb, var(--on-brand) 92%, var(--brand-solid));
 }
 
 .progress-track {
@@ -1456,7 +1467,7 @@ ul {
 }
 
 .splash--purple {
-  background: var(--purple);
+  background: var(--brand-solid);
 }
 
 .splash--button {
@@ -1512,7 +1523,7 @@ ul {
 }
 
 .auth--signup .auth__brand {
-  background: linear-gradient(135deg, var(--green-dark) 0%, var(--primary) 100%);
+  background: var(--signup-gradient);
 }
 
 .auth__brand::after {
@@ -1612,6 +1623,10 @@ ul {
 }
 
 .auth__switch-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-min);
+  padding: 0 2px;
   color: var(--primary);
   font-weight: 600;
 }
@@ -3635,7 +3650,7 @@ ul {
   width: 52px;
   height: 30px;
   flex: 0 0 auto;
-  border: 2px solid var(--line-strong);
+  border: 2px solid var(--ink-subtle);
   border-radius: var(--radius-pill);
   background: var(--surface-sunken);
   transition:
