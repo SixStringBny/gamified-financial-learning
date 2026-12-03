@@ -57,6 +57,7 @@
   --signup-gradient: linear-gradient(135deg, #005c3a 0%, #4c1d95 100%);
   --brand-solid: #4c1d95;
   --focus-halo: #ffffff;
+  --focus-outer: #ffffff;
 
   /* Typography */
   --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -190,6 +191,7 @@
   --signup-gradient: linear-gradient(135deg, #005c3a 0%, #4c1d95 100%);
   --brand-solid: #4c1d95;
   --focus-halo: #0f0c16;
+  --focus-outer: transparent;
 
   color-scheme: dark;
 }
@@ -226,6 +228,7 @@
     --signup-gradient: linear-gradient(135deg, #005c3a 0%, #4c1d95 100%);
     --brand-solid: #4c1d95;
     --focus-halo: #0f0c16;
+    --focus-outer: transparent;
 
     color-scheme: dark;
   }
@@ -299,8 +302,11 @@ ul {
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
-  /* Two-tone ring: the halo keeps the focus indicator visible on brand gradients. */
-  box-shadow: 0 0 0 2px var(--focus-halo) !important;
+  /* Two-tone ring: an inner separator and an outer separator keep the focus
+     indicator visible on both light surfaces and brand gradients. */
+  box-shadow:
+    0 0 0 2px var(--focus-halo),
+    0 0 0 7px var(--focus-outer) !important;
 }
 
 ::selection {
