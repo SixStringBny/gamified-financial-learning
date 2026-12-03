@@ -9,6 +9,10 @@ A gamified financial-learning app for young South Africans. Built from the DAT_3
 
 **Docs:** [User guide](docs/user-guide.md) · [Administrator guide](docs/admin-guide.md) · [ADR index](docs/adr/index.md) · [Release notes](docs/releases/0.2.0.md) · [Changelog](CHANGELOG.md)
 
+![CoinQuest visual tour](docs/showcase/coinquest.gif)
+
+_A short tour of Home, the quizzes and Budget Testing. See the [full visual showcase](docs/showcase/README.md) for stills at mobile and desktop sizes._
+
 ![CoinQuest home](screenshots/03-home.png)
 
 ## Table of Contents
