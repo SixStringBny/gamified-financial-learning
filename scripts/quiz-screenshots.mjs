@@ -64,6 +64,7 @@ export async function captureQuizStates(browser, { base, out }) {
     const context = await browser.newContext({
       viewport: { width: variant.width, height: variant.height },
       deviceScaleFactor: variant.dpr,
+      reducedMotion: 'reduce',
       serviceWorkers: 'block'
     })
     await context.addInitScript((theme) => {
@@ -83,7 +84,8 @@ export async function captureQuizStates(browser, { base, out }) {
   const reduced = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
-    serviceWorkers: 'block'
+    reducedMotion: 'reduce',
+      serviceWorkers: 'block'
   })
   await reduced.addInitScript(() => {
     localStorage.setItem(
@@ -108,6 +110,7 @@ export async function captureQuizStates(browser, { base, out }) {
     const narrow = await browser.newContext({
       viewport: { width: 320, height: 720 },
       deviceScaleFactor: 2,
+      reducedMotion: 'reduce',
       serviceWorkers: 'block'
     })
     await narrow.addInitScript((value) => {

@@ -14,7 +14,8 @@ async function main() {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
-    serviceWorkers: 'block'
+    reducedMotion: 'reduce',
+      serviceWorkers: 'block'
   })
   const page = await context.newPage()
 
@@ -116,7 +117,8 @@ async function main() {
   const emptyContext = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
-    serviceWorkers: 'block'
+    reducedMotion: 'reduce',
+      serviceWorkers: 'block'
   })
   const emptyPage = await emptyContext.newPage()
   await emptyPage.goto(`${BASE}/#/signup`)
@@ -133,7 +135,8 @@ async function main() {
   const smallContext = await browser.newContext({
     viewport: { width: 320, height: 720 },
     deviceScaleFactor: 2,
-    serviceWorkers: 'block'
+    reducedMotion: 'reduce',
+      serviceWorkers: 'block'
   })
   const smallPage = await smallContext.newPage()
   await smallPage.goto(BASE)
@@ -153,6 +156,7 @@ async function main() {
     const viewportContext = await browser.newContext({
       viewport: { width, height },
       deviceScaleFactor: width === 320 || width === 390 ? 2 : 1,
+      reducedMotion: 'reduce',
       serviceWorkers: 'block'
     })
     const viewportPage = await viewportContext.newPage()
@@ -175,7 +179,8 @@ async function main() {
 
   const playContext = await browser.newContext({
     viewport: { width: 1280, height: 800 },
-    serviceWorkers: 'block'
+    reducedMotion: 'reduce',
+      serviceWorkers: 'block'
   })
   const playPage = await playContext.newPage()
   await playPage.goto(BASE)
@@ -196,6 +201,7 @@ async function main() {
     const authContext = await browser.newContext({
       viewport: { width, height },
       deviceScaleFactor: width === 1280 ? 1 : 2,
+      reducedMotion: 'reduce',
       serviceWorkers: 'block'
     })
     const authPage = await authContext.newPage()
@@ -221,7 +227,8 @@ async function main() {
   const errorContext = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
-    serviceWorkers: 'block'
+    reducedMotion: 'reduce',
+      serviceWorkers: 'block'
   })
   const errorPage = await errorContext.newPage()
   await errorPage.goto(`${BASE}/#/login`)
@@ -237,7 +244,8 @@ async function main() {
   const loadingContext = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
-    serviceWorkers: 'block'
+    reducedMotion: 'reduce',
+      serviceWorkers: 'block'
   })
   const loadingPage = await loadingContext.newPage()
   await loadingPage.addInitScript(() => {

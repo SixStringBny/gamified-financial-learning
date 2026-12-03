@@ -36,6 +36,7 @@ export async function captureBudgetStates(browser, { base, out }) {
     const context = await browser.newContext({
       viewport: { width, height },
       deviceScaleFactor: width === 1280 ? 1 : 2,
+      reducedMotion: 'reduce',
       serviceWorkers: 'block'
     })
     const page = await context.newPage()

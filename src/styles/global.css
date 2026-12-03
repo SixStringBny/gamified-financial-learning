@@ -52,7 +52,7 @@
   --overlay: rgba(18, 14, 28, 0.55);
   --on-brand: #ffffff;
   --ink-on-amber: #2f2100;
-  --hero-gradient: linear-gradient(135deg, #5b21b6 0%, #7c3aed 52%, #0f9f6e 100%);
+  --hero-gradient: linear-gradient(135deg, #4c1d95 0%, #6d28d9 52%, #065f46 100%);
   --primary-gradient: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
 
   /* Typography */
@@ -101,6 +101,7 @@
   --motion-base: 180ms;
   --motion-slow: 260ms;
   --motion-celebratory: 420ms;
+  --motion-progress: 520ms;
   --ease-standard: cubic-bezier(0.2, 0.7, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-press: cubic-bezier(0.3, 0, 0.2, 1);
@@ -181,7 +182,7 @@
   --focus: #93c5fd;
   --overlay: rgba(0, 0, 0, 0.68);
   --ink-on-amber: #2f2100;
-  --hero-gradient: linear-gradient(135deg, #4c1d95 0%, #6d28d9 52%, #047857 100%);
+  --hero-gradient: linear-gradient(135deg, #4c1d95 0%, #6d28d9 52%, #065f46 100%);
   --primary-gradient: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 100%);
 
   color-scheme: dark;
@@ -214,7 +215,7 @@
     --focus: #93c5fd;
     --overlay: rgba(0, 0, 0, 0.68);
     --ink-on-amber: #2f2100;
-    --hero-gradient: linear-gradient(135deg, #4c1d95 0%, #6d28d9 52%, #047857 100%);
+    --hero-gradient: linear-gradient(135deg, #4c1d95 0%, #6d28d9 52%, #065f46 100%);
     --primary-gradient: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 100%);
 
     color-scheme: dark;
@@ -670,7 +671,7 @@ ul {
   height: 100%;
   border-radius: var(--radius-pill);
   background: var(--primary-gradient);
-  transition: width var(--motion-slow) var(--ease-standard);
+  transition: width var(--motion-progress) var(--ease-spring);
 }
 
 .app-main {
@@ -1064,7 +1065,7 @@ ul {
   height: 100%;
   border-radius: inherit;
   background: var(--primary-gradient);
-  transition: width var(--motion-slow) var(--ease-standard);
+  transition: width var(--motion-progress) var(--ease-spring);
 }
 
 .xp-panel {
@@ -1473,7 +1474,7 @@ ul {
 .splash__ring {
   position: absolute;
   inset: 0;
-  animation: spin 2.4s linear infinite;
+  animation: spin 1.2s linear 1;
 }
 
 .splash__coin > svg:last-child {
@@ -2845,7 +2846,7 @@ ul {
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, var(--primary), var(--mint));
-  transition: width var(--motion-slow) var(--ease-standard);
+  transition: width var(--motion-progress) var(--ease-spring);
 }
 
 .budget-map__progress-label {
@@ -3732,6 +3733,193 @@ ul {
   }
 }
 
+/* --------------------------------------------------------------------------
+   06. Motion
+   --------------------------------------------------------------------------
+   Motion is CSS/Web Animations only (A1). Every animation animates transform or
+   opacity, except progress widths, which need the layout property to fill. The
+   reduced-motion blocks below neutralise all of it; the app toggle uses the same
+   rule set through data-motion="reduce".
+   -------------------------------------------------------------------------- */
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes answer-pop {
+  0% {
+    transform: scale(1);
+  }
+  55% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes answer-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  55% {
+    transform: translateX(4px);
+  }
+  80% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes feedback-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--confetti-x), var(--confetti-y), 0)
+      rotate(var(--confetti-rotate));
+  }
+}
+
+/* Page entry: one short rise per route, no bounce on text-heavy screens. */
+.page,
+.home,
+.game-page,
+.budget-map-page,
+.budget-level-page {
+  animation: page-enter var(--motion-slow) var(--ease-standard) both;
+}
+
+/* List and card entrance: stagger capped at six items so reading never waits. */
+.budget-trail__item,
+.game-card,
+.badge-strip__scroll > .badge-tile {
+  animation: card-enter var(--motion-base) var(--ease-standard) both;
+}
+
+.budget-trail__item:nth-child(2),
+.game-card:nth-child(2),
+.badge-strip__scroll > .badge-tile:nth-child(2) {
+  animation-delay: 30ms;
+}
+
+.budget-trail__item:nth-child(3),
+.game-card:nth-child(3),
+.badge-strip__scroll > .badge-tile:nth-child(3) {
+  animation-delay: 60ms;
+}
+
+.budget-trail__item:nth-child(4),
+.badge-strip__scroll > .badge-tile:nth-child(4) {
+  animation-delay: 90ms;
+}
+
+.budget-trail__item:nth-child(5),
+.badge-strip__scroll > .badge-tile:nth-child(5) {
+  animation-delay: 120ms;
+}
+
+.budget-trail__item:nth-child(6),
+.badge-strip__scroll > .badge-tile:nth-child(6) {
+  animation-delay: 150ms;
+}
+
+.result__hero {
+  animation: hero-rise var(--motion-celebratory) var(--ease-spring) both;
+}
+
+.option.is-correct {
+  animation: answer-pop var(--motion-base) var(--ease-spring);
+}
+
+.option.is-wrong {
+  animation: answer-shake 260ms var(--ease-standard);
+}
+
+.feedback {
+  animation: feedback-rise var(--motion-base) var(--ease-standard) both;
+}
+
+.dialog__panel {
+  animation: dialog-in var(--motion-slow) var(--ease-spring);
+}
+
+/* One non-blocking burst for a level-up or new badge. */
+.confetti {
+  position: fixed;
+  top: 32%;
+  left: 50%;
+  z-index: calc(var(--z-toast) - 10);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.confetti__piece {
+  position: absolute;
+  width: 9px;
+  height: 6px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-fall 1100ms var(--ease-standard) var(--confetti-delay) forwards;
+}
+
 /* Reduced motion: OS preference or the in-app override (data-motion="reduce"). */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -3742,6 +3930,10 @@ ul {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+
+  .confetti {
+    display: none !important;
+  }
 }
 
 :root[data-motion='reduce'] *,
@@ -3751,6 +3943,10 @@ ul {
   animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important;
   scroll-behavior: auto !important;
+}
+
+:root[data-motion='reduce'] .confetti {
+  display: none !important;
 }
 
 /* Reflow safety at 320px: long words and code never force horizontal scroll. */

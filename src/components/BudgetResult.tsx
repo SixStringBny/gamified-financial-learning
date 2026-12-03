@@ -1,5 +1,7 @@
 import type { BadgeDefinition, BudgetResultSummary } from '../types'
 import { BadgeTile } from './BadgeTile'
+import { Confetti } from './Confetti'
+import { useCountUp } from '../lib/useCountUp'
 
 interface BudgetResultProps {
   levelTitle: string
@@ -24,9 +26,11 @@ function BadgeRow({ badge }: { badge: BadgeDefinition }) {
 
 export function BudgetResult({ levelTitle, summary, onMap, onReplay, onNext, nextLevelLabel }: BudgetResultProps) {
   const celebrated = summary.levelAfter > summary.levelBefore || summary.newBadges.length > 0
+  const shownXp = useCountUp(summary.xpEarned)
 
   return (
     <div className="result result--budget" data-celebration={celebrated ? 'on' : undefined}>
+      <Confetti active={celebrated} />
       <div className="result__hero">
         <p className="result__eyebrow">{levelTitle}</p>
         <h1 className="result__score result__score--text" aria-live="polite">
@@ -38,7 +42,7 @@ export function BudgetResult({ levelTitle, summary, onMap, onReplay, onNext, nex
       <div className="result__card">
         <div className="result__xp">
           <span>XP earned</span>
-          <strong>+{summary.xpEarned}</strong>
+          <strong>+{shownXp}</strong>
         </div>
         {summary.breakdown.length > 0 ? (
           <ul className="result__breakdown">

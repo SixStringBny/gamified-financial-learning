@@ -33,6 +33,7 @@ export async function captureSettingsStates(browser, { base, out }) {
     const context = await browser.newContext({
       viewport: { width, height },
       deviceScaleFactor: width === 1280 ? 1 : 2,
+      reducedMotion: 'reduce',
       serviceWorkers: 'block'
     })
     const page = await context.newPage()
@@ -45,7 +46,8 @@ export async function captureSettingsStates(browser, { base, out }) {
   const standardContext = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
-    serviceWorkers: 'block'
+    reducedMotion: 'reduce',
+      serviceWorkers: 'block'
   })
   const standardPage = await standardContext.newPage()
   await openSettings(standardPage, base, 'light', false)
@@ -56,7 +58,8 @@ export async function captureSettingsStates(browser, { base, out }) {
   const sheetContext = await browser.newContext({
     viewport: { width: 320, height: 720 },
     deviceScaleFactor: 2,
-    serviceWorkers: 'block'
+    reducedMotion: 'reduce',
+      serviceWorkers: 'block'
   })
   const sheetPage = await sheetContext.newPage()
   await openSettings(sheetPage, base, 'light', false)

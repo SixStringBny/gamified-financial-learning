@@ -7,6 +7,7 @@ import { BUDGET_LEVELS, BUDGET_LEVEL_BY_ID } from '../data/content'
 import { formatRand } from '../lib/format'
 import { validateBudget } from '../lib/progress'
 import { playSound, vibrate } from '../lib/sound'
+import { useCountUp } from '../lib/useCountUp'
 import { useApp } from '../state/AppContext'
 import type { BudgetLevel, BudgetResultSummary } from '../types'
 
@@ -58,6 +59,8 @@ function BudgetLevelContent({ level }: { level: BudgetLevel }) {
   const levelNumber = BUDGET_LEVELS.findIndex((item) => item.id === level.id) + 1
   const assignedPercent =
     available > 0 ? Math.min(100, Math.round((assigned / available) * 100)) : 0
+  const shownIncome = useCountUp(level.income, 520)
+  const shownAvailable = useCountUp(available, 520)
 
   if (!account) return null
 
@@ -183,11 +186,11 @@ function BudgetLevelContent({ level }: { level: BudgetLevel }) {
       <section className="budget-income-card" aria-label="Monthly income">
         <div className="budget-income-card__primary">
           <span>Monthly income</span>
-          <strong>{formatRand(level.income)}</strong>
+          <strong>{formatRand(shownIncome)}</strong>
         </div>
         <div className="budget-income-card__secondary">
           <span>After fixed bills</span>
-          <strong>{formatRand(available)}</strong>
+          <strong>{formatRand(shownAvailable)}</strong>
         </div>
       </section>
 
