@@ -115,11 +115,11 @@ Result: Pass / Fail with exceptions listed
 
 | ID | Criterion | Type | Artifact / command / link | Captured by | Date | Result | Status |
 |---|---|---|---|---|---|---|---|
-| EV-P3-01 | AC-P3-1, AC-P3-3 | Audit | Shared quiz primitive inventory; confirmation that content, timing and rules are unchanged | Integrator | — | — | Pending |
-| EV-P3-02 | AC-P3-2, AC-P3-3, AC-P3-4, AC-P3-5 | Screenshot | Question, correct, wrong, timeout/urgent, explanation and result states | Integrator | — | — | Pending |
-| EV-P3-03 | AC-P3-6, AC-P3-8 | Command | `npm run test:e2e` for both games; XP persistence read from `localStorage` | Integrator | — | — | Pending |
-| EV-P3-04 | AC-P3-7, AC-P3-8 | Command | `npm run test:run`, `npm run screenshots`; viewport and reduced-motion screenshots | Integrator | — | — | Pending |
-| EV-P3-GATE | Phase 3 gate | Gate | All P3 rows reviewed; gate signed off | Integrator | — | — | Pending |
+| EV-P3-01 | AC-P3-1, AC-P3-3 | Audit | Commit `ff5c562`. Five presentational components in `src/components/quiz/` with data/callback props only; no imports from `progress.ts`. Parity check: `SECONDS = 15`, `URGENT_SECONDS = 5`, `FEEDBACK_MS = 700`, speed bonus `min(5, floor(timeLeft/3))` and both `recordQuiz` payloads are identical to `main`; `git diff main...HEAD -- src/data/content.ts src/lib/progress.ts` empty. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P3-02 | AC-P3-2, AC-P3-3, AC-P3-4, AC-P3-5 | Screenshot | `quiz-gk-question-*`, `quiz-gk-answer-*`, `quiz-gk-result-*`, `quiz-qtc-urgent-*`, `quiz-qtc-timeout-*` at 390/1280 × light/dark. Feedback is a polite live region focused after answering; timeout shows `Time's up` without marking a correct answer; results show score, best, XP breakdown, streak/level-up and badge slots with working actions. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P3-03 | AC-P3-6, AC-P3-8 | Command | `npm run test:run`: 46/46 pass, unit suite unchanged. `npm run test:e2e`: 7/7 pass; General Knowledge and Quick Time Choice complete, and XP is read from `localStorage` before/after. No content or progression diff. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P3-04 | AC-P3-7, AC-P3-8 | Command | `npm run screenshots`: 31 shell/auth/home captures plus 23 quiz captures, including 320 light/dark question states and `quiz-gk-question-390-reduced.png`. 320px overflow measured 0 in both themes with keycaps, progress, timer and skip visible. | Integrator | 2026-12-03 | Pass | Pass |
+| EV-P3-GATE | Phase 3 gate | Gate | All P3 rows reviewed and Pass. Both games complete from `/play`; XP/streak/best score update; no content/progress diff; timer, urgent threshold, speed bonus and 700ms advance unchanged; quiz screens readable at 320 and in dark mode; changelog added. Gate signed off 2026-12-03. | Integrator | 2026-12-03 | Signed off | Pass |
 
 <a id="p4"></a>
 ## P4 — Budget experience

@@ -1,6 +1,6 @@
 # CoinQuest UI Refresh — Implementation Plan
 
-- **Status:** P0–P2 done (2026-12-03); P3–P5 ready to start
+- **Status:** P0–P3 done (2026-12-03); P4 and P5 ready to start
 - **Branch:** `feature/ui-changes`
 - **Created:** 2026-12-03
 - **Target release:** 0.2.0
@@ -136,7 +136,7 @@ Requirement IDs are derived from the original request and the confirmed answers,
 | P0 | [Baseline and guardrails](01-baseline-and-guardrails.md) | — | P1 | Done | Baseline captured, inventory complete, guards recorded |
 | P1 | [Design foundation](02-design-foundation.md) | P0 | P2, P3, P4, P5 | Done | Tokens, fonts, themes and shell primitives verified |
 | P2 | [Shell, auth, Home and Play](03-shell-auth-home-play.md) | P1 | P3, P4, P5 | Done | Navigation, auth, Home hero, streak, badges and `/play` verified |
-| P3 | [Quiz experiences](04-quiz-experiences.md) | P1, P2 | P6 | Ready | Both quiz games complete and persist XP |
+| P3 | [Quiz experiences](04-quiz-experiences.md) | P1, P2 | P6 | Done | Both quiz games complete and persist XP |
 | P4 | [Budget experience](05-budget-experience.md) | P1, P2 | P6 | Ready | Map and level flow complete, unlock persists |
 | P5 | [Settings and appearance](06-settings-and-appearance.md) | P1, P2 | P6 | Ready | Theme and motion controls persist; settings intact |
 | P6 | [Motion and accessibility](07-motion-and-accessibility.md) | P2, P3, P4, P5 | P7 | Blocked | Motion, contrast, keyboard and reflow audits pass |
@@ -159,7 +159,7 @@ flowchart LR
 
 **Parallel after P2:** P3, P4 and P5 touch mostly disjoint files and may run concurrently, subject to the file-ownership rules below. P6 starts only when all three are merged.
 
-**Status note:** P3, P4 and P5 became Ready when P2 was signed off. They may now run concurrently subject to the file-ownership rules, then P6 begins once all three merge.
+**Status note:** P3 is complete. P4 and P5 remain Ready and may run concurrently subject to the file-ownership rules; P6 begins once both merge.
 
 **Status values:** Planned (not started) · Ready (preconditions met, can start) · In progress · Blocked (dependency or decision outstanding) · Done (exit gate signed off).
 
