@@ -39,6 +39,8 @@ The demo account is created automatically on first launch and is restored to its
 
 Usernames are case-insensitive for sign-in but keep the capitalisation you typed for display. Passwords are checked locally; there is no password-reset email.
 
+**Where your account lives:** account creation happens entirely in this browser. Your username, password hash, and progress are stored in `localStorage`; nothing is sent to GitHub Pages or any server. The password is hashed on the device before it is stored, but local accounts are not a security boundary. Anyone with access to this browser profile can read or change the data, so use a throwaway password.
+
 ### Add another local account
 
 Open the profile menu in the top-right, choose **Add account**, and complete the signup form. Accounts are separate for profile, XP, badges and streaks. Appearance and preference settings (theme, reduced motion, sound) are shared across accounts on this device.
@@ -200,6 +202,7 @@ If you use a screen reader, start at the page heading and use the bottom tab bar
 ## Privacy and Data Handling
 
 - Accounts, progress, and preferences are stored in this browser's `localStorage` under keys beginning `coinquest:v1:`.
+- Account creation is local. GitHub Pages only serves the static app; it does not receive your username, password, or progress.
 - There is no telemetry, analytics, advertising, cookie, or third-party request.
 - Passwords are hashed with PBKDF2-SHA-256 before storage, but **local accounts are not secure**. Anyone with access to this browser profile or its developer tools can read or alter the data. The app says so on signup and in Settings.
 - Deleting an account removes it from this browser. Clearing site data removes everything, including accounts you did not delete.
